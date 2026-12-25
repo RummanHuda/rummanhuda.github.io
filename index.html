@@ -1,2542 +1,548 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Md Rumman Huda Sarkar — Electrical &amp; Telecom Engineer</title>
-  <meta name="description" content="Interactive Engineering Portfolio of Md Rumman Huda Sarkar — Electrical Engineer &amp; MEng ECE Candidate at Concordia University specializing in RAN, 5G/6G, DSP, and Network Optimization." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --display: "Sora", "Inter", system-ui, sans-serif;
-      --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, monospace;
-      --radius: 14px;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Rumman Huda Sarkar, electrical engineer</title>
+<meta name="description" content="Portfolio of Md Rumman Huda Sarkar, an electrical engineer in Montreal. Projects in telecom, power systems, signal processing, embedded systems and chip design.">
+<meta property="og:title" content="Md Rumman Huda Sarkar, electrical engineer">
+<meta property="og:description" content="Projects in telecom, power systems, signal processing, embedded systems and chip design.">
+<meta property="og:url" content="https://rummanhuda.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l13 7.5v15L16 31 3 23.5v-15z' fill='%2314508f'/%3E%3Ccircle cx='16' cy='16' r='4' fill='white'/%3E%3C/svg%3E">
+<script>
+  // Apply a saved light/dark choice before the page draws
+  try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.mode = t; } catch (e) {}
+</script>
+<style>
+  @font-face {
+    font-family: "Schibsted Grotesk";
+    src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+  }
 
-    :root,
-    :root[data-theme="dark"] {
-      --bg: #050912;
-      --bg-elevated: #0b1220;
-      --bg-card: rgba(12, 19, 34, 0.78);
-      --bg-glass: rgba(15, 24, 42, 0.88);
-      --border: rgba(130, 170, 255, 0.14);
-      --border-hover: rgba(61, 209, 255, 0.55);
-      --text: #eef4fc;
-      --text-secondary: #a8b6cc;
-      --text-muted: #73829c;
-      --accent: #3dd1ff;
-      --accent-2: #7c8cff;
-      --accent-3: #22c55e;
-      --accent-glow: rgba(61, 209, 255, 0.16);
-      --badge-bg: rgba(61, 209, 255, 0.11);
-      --nav-bg: rgba(5, 9, 18, 0.84);
-      --on-accent: #031420;
-      --shadow: 0 22px 44px -20px rgba(0, 0, 0, 0.85);
+  /* ---------- Colours: change these to restyle the whole site ---------- */
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --panel: #f3f6fa;
+    --ink: #111c2d;
+    --soft: #526075;
+    --line: #d9e0ea;
+    --accent: #14508f;
+    --on-accent: #ffffff;
+    --button: #1b2432;
+    --on-button: #ffffff;
+    --alert: #b3261e;
+  }
+  /* Dark colours. The same list appears twice: once for the button,
+     once for visitors whose device is set to dark. */
+  :root[data-mode="dark"] {
+    color-scheme: dark;
+    --bg: #0e1520;
+    --panel: #172130;
+    --ink: #edf2f8;
+    --soft: #a5b2c4;
+    --line: #2a384b;
+    --accent: #8fbdf2;
+    --on-accent: #0e1520;
+    --button: #edf2f8;
+    --on-button: #0e1520;
+    --alert: #ff9a90;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-mode="light"]) {
+      color-scheme: dark;
+      --bg: #0e1520;
+      --panel: #172130;
+      --ink: #edf2f8;
+      --soft: #a5b2c4;
+      --line: #2a384b;
+      --accent: #8fbdf2;
+      --on-accent: #0e1520;
+      --button: #edf2f8;
+      --on-button: #0e1520;
+      --alert: #ff9a90;
     }
+  }
 
-    :root[data-theme="light"] {
-      --bg: #f1f5fb;
-      --bg-elevated: #ffffff;
-      --bg-card: rgba(255, 255, 255, 0.9);
-      --bg-glass: rgba(255, 255, 255, 0.96);
-      --border: rgba(15, 30, 60, 0.11);
-      --border-hover: rgba(11, 107, 203, 0.55);
-      --text: #0a1220;
-      --text-secondary: #394659;
-      --text-muted: #64728a;
-      --accent: #0b6bcb;
-      --accent-2: #5b5bd6;
-      --accent-3: #16a34a;
-      --accent-glow: rgba(11, 107, 203, 0.1);
-      --badge-bg: rgba(11, 107, 203, 0.08);
-      --nav-bg: rgba(241, 245, 251, 0.88);
-      --on-accent: #ffffff;
-      --shadow: 0 20px 40px -22px rgba(15, 30, 60, 0.2);
-    }
+  /* ---------- Base ---------- */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.55 "Schibsted Grotesk", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
+  .soft, .meta { color: var(--soft); }
+  .meta { font-size: .85rem; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 20px; border-radius: 10px; background: var(--button); color: var(--on-button); font-weight: 500; text-decoration: none; }
+  .btn:hover { background: var(--accent); color: var(--on-accent); }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.6;
-      font-family: var(--body);
-      background-color: var(--bg);
-      color: var(--text);
-      transition: background-color 0.3s ease, color 0.3s ease;
-      background-image:
-        radial-gradient(ellipse 85% 48% at 50% -8%, var(--accent-glow), transparent),
-        linear-gradient(to right, var(--border) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-      background-size: 100% 100%, 56px 56px, 56px 56px;
-    }
-    a { color: inherit; }
-    button { font-family: inherit; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  /* ---------- Menu ---------- */
+  .menu { position: sticky; top: 16px; z-index: 5; display: flex; align-items: center; gap: 4px; width: fit-content; margin: 32px auto 0; padding: 8px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+  .menu a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 16px; text-decoration: none; }
+  .theme { position: fixed; top: 24px; right: 24px; z-index: 6; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .theme:hover { color: var(--accent); }
+  .theme svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-    #progress {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      z-index: 250;
-      transform: scaleX(0);
-      transform-origin: 0 50%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    }
+  /* ---------- Intro ---------- */
+  .intro { padding-block: 40px 88px; text-align: center; }
+  .intro img { width: 148px; height: 148px; margin-inline: auto; border-radius: 50%; }
+  .intro .name { margin-top: 18px; font-size: 1rem; font-weight: 600; }
+  h1 { max-width: 17em; margin: 10px auto 0; font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 500; line-height: 1.14; letter-spacing: -.025em; text-wrap: balance; }
+  .intro .soft { max-width: 36em; margin: 24px auto 0; text-wrap: pretty; }
+  .intro .soft + .soft { margin-top: 12px; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 
-    /* Navigation */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background: var(--nav-bg);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0.8rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .brand {
-      font-family: var(--mono);
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      white-space: nowrap;
-    }
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 10px #22c55e;
-      flex: none;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      min-width: 0;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 0.86rem;
-      font-weight: 500;
-      transition: color 0.2s;
-      white-space: nowrap;
-    }
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent);
-    }
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-    .theme-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.4rem 0.72rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      transition: border-color 0.2s, transform 0.15s;
-      white-space: nowrap;
-    }
-    .theme-btn:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-1px);
-    }
+  /* ---------- Projects ---------- */
+  h2 { font-size: clamp(1.3rem, 2.2vw, 1.55rem); font-weight: 500; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+  h3 { font-size: 1.02rem; font-weight: 500; line-height: 1.22; letter-spacing: -.012em; }
+  #projects h2 { text-align: center; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; margin: 32px 0 88px; }
+  .shot { position: relative; display: block; text-decoration: none; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  .slides { display: flex; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .slides::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; }
+  .slide > img, .slide > svg { width: 100%; height: 100%; object-fit: cover; }
+  .dots { position: absolute; bottom: 8px; left: 50%; display: flex; gap: 5px; padding: 5px 7px; border-radius: 9px; background: rgb(14 21 32 / .62); transform: translateX(-50%); }
+  .dots i { width: 5px; height: 5px; border-radius: 50%; background: rgb(255 255 255 / .5); }
+  .dots i.on { background: #fff; }
+  .slide.white { background: #fff; }
+  .slide.white > img { object-fit: contain; padding: 10px; }
+  .line { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 12px; }
+  .line .meta { flex: none; }
+  .grid p { margin-top: 4px; font-size: .88rem; line-height: 1.5; color: var(--soft); }
+  .grid h3 a { text-decoration-color: transparent; }
+  .grid h3 a:hover, .grid li:hover h3 a { text-decoration-color: currentColor; }
+  .shot svg { fill: none; stroke: var(--soft); stroke-width: 1.5; }
+  .shot svg rect { fill: var(--bg); }
+  .shot svg .key { fill: var(--accent); stroke: none; }
+  .shot svg text { fill: var(--ink); stroke: none; font-size: 17px; text-anchor: middle; }
+  .shot svg .small { fill: var(--soft); font-size: 13px; }
+  .shot svg text.on { fill: var(--on-accent); }
+  .shot svg .hit { stroke: var(--alert); }
+  .shot svg text.hit { fill: var(--alert); stroke: none; }
+  .slide.strain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-content: center; padding: 14px; }
+  .strain img { width: 100%; height: auto; border-radius: 4px; }
+  .strain span { display: block; margin-top: 8px; font-size: .75rem; line-height: 1.3; color: var(--soft); }
+  .strain b { display: block; font-size: 1.05rem; font-weight: 500; color: var(--ink); }
 
-    /* Hero */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-    #mesh {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 0;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: radial-gradient(ellipse 68% 80% at 26% 48%, var(--bg) 0%, transparent 76%);
-      opacity: 0.86;
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 4.25rem 1.5rem 2.75rem;
-      display: grid;
-      grid-template-columns: 1.15fr 1.05fr;
-      gap: 2.25rem;
-      align-items: center;
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.34rem 0.85rem;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      border: 1px solid var(--border-hover);
-      color: var(--accent);
-      font: 500 0.77rem var(--mono);
-      margin-bottom: 1.25rem;
-    }
-    .hero h1 {
-      font: 800 clamp(2.35rem, 5.5vw, 4.1rem)/1.05 var(--display);
-      letter-spacing: -0.035em;
-      margin-bottom: 0.8rem;
-    }
-    .hero-role {
-      font: 600 clamp(1.05rem, 2vw, 1.32rem) var(--display);
-      color: var(--accent);
-      margin-bottom: 1rem;
-    }
-    .hero-summary {
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-      margin-bottom: 1.65rem;
-      max-width: 58ch;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      align-items: center;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.48rem;
-      padding: 0.62rem 1.05rem;
-      border-radius: 9px;
-      font: 500 0.87rem var(--body);
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      backdrop-filter: blur(8px);
-      color: var(--text);
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-    .btn:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: var(--on-accent);
-      border: none;
-      font-weight: 600;
-    }
-    .btn-primary:hover {
-      color: var(--on-accent);
-      filter: brightness(1.06);
-    }
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      padding: 0;
-      justify-content: center;
-      position: relative;
-    }
-    .copy-toast {
-      position: absolute;
-      bottom: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%) translateY(4px);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hover);
-      color: var(--accent);
-      font: 500 0.72rem var(--mono);
-      padding: 0.25rem 0.55rem;
-      border-radius: 6px;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      box-shadow: var(--shadow);
-    }
-    .copy-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+  /* ---------- Experience, skills, certificates ---------- */
+  .split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 28px 48px; padding-block: 72px; border-top: 1px solid var(--line); }
+  .jobs > li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; }
+  .jobs > li + li { margin-top: 36px; }
+  .jobs p { margin-top: 8px; max-width: 38em; }
+  .jobs p.meta { margin-top: 4px; }
+  .figures { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 18px; }
+  .figures li { color: var(--soft); font-size: .88rem; }
+  .figures b { display: block; color: var(--accent); font-size: 1.5rem; font-weight: 500; line-height: 1.25; letter-spacing: -.02em; }
+  .duties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin-top: 18px; }
+  .duties dt { font-weight: 600; }
+  .duties dd { margin-top: 2px; color: var(--soft); }
+  .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin-top: 6px; color: var(--soft); }
+  .certs li { display: flex; justify-content: space-between; gap: 24px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+  .certs li:first-child { padding-top: 0; }
+  .certs li:last-child { border: 0; }
+  .certs span { display: block; }
+  .certs time { flex: none; color: var(--soft); }
 
-    /* Right Hero Telemetry & Quick Stats Deck */
-    .hero-deck {
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-    .telemetry-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-    }
-    .telemetry-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font: 500 0.75rem var(--mono);
-      color: var(--text-muted);
-      margin-bottom: 0.9rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .telemetry-live {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      color: var(--accent-3);
-      font-weight: 600;
-    }
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
-      margin-bottom: 0.85rem;
-    }
-    .tele-metric {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.65rem 0.75rem;
-    }
-    .tele-label {
-      font: 400 0.68rem var(--mono);
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .tele-val {
-      font: 600 1.02rem var(--mono);
-      color: var(--accent);
-      margin-top: 0.15rem;
-    }
-    .signal-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 16px;
-      margin-top: 0.35rem;
-    }
-    .signal-bars span {
-      width: 4px;
-      border-radius: 2px;
-      background: var(--border);
-      transition: background 0.25s;
-    }
-    .signal-bars span:nth-child(1) { height: 28%; }
-    .signal-bars span:nth-child(2) { height: 48%; }
-    .signal-bars span:nth-child(3) { height: 68%; }
-    .signal-bars span:nth-child(4) { height: 86%; }
-    .signal-bars span:nth-child(5) { height: 100%; }
-    .signal-bars span.on { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
-    .telemetry-hint {
-      font: 400 0.74rem var(--mono);
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
+  /* ---------- Contact ---------- */
+  .contact { padding-block: 96px 48px; border-top: 1px solid var(--line); text-align: center; }
+  .contact p { margin-top: 12px; color: var(--soft); }
+  .mail { display: inline-block; margin-top: 24px; font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 500; letter-spacing: -.025em; }
+  .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 36px; }
+  .social a { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .social a:hover { border-color: var(--accent); }
+  .contact .visits { margin-top: 28px; font-size: .85rem; }
 
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(175px, 1fr));
-      gap: 0.85rem;
-      width: 100%;
-      max-width: 640px;
-    }
-    .kpi-box {
-      background: var(--bg-card);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.05rem 1.15rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .kpi-box:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-    }
-    .kpi-num {
-      font: 700 1.38rem var(--display);
-      color: var(--text);
-    }
-    .kpi-num span { color: var(--accent); }
-    .kpi-desc {
-      font-size: 0.78rem;
-      line-height: 1.38;
-      color: var(--text-secondary);
-      margin-top: 0.25rem;
-    }
-
-    /* Main Container */
-    main { max-width: 1120px; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
-    section { margin-bottom: 5rem; scroll-margin-top: 4.8rem; }
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .section-title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-    .section-kicker {
-      font: 500 0.74rem var(--mono);
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .section-title { font: 700 1.65rem var(--display); letter-spacing: -0.02em; }
-
-    /* Shared Card Surfaces */
-    .surface {
-      position: relative;
-      background: var(--bg-card);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-    }
-    .surface:hover {
-      border-color: var(--border-hover);
-    }
-
-    /* Interactive Projects & Research */
-    .filter-bar { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-    .filter-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 0.38rem 0.88rem;
-      border-radius: 999px;
-      font: 500 0.8rem var(--body);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--badge-bg);
-      border-color: var(--border-hover);
-      color: var(--accent);
-    }
-    .active-skill-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      background: var(--badge-bg);
-      border: 1px solid var(--border-hover);
-      border-radius: 10px;
-      padding: 0.65rem 1rem;
-      margin-bottom: 1.25rem;
-      font: 500 0.84rem var(--mono);
-      color: var(--accent);
-    }
-    .active-skill-banner.visible { display: flex; }
-    .clear-skill-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.76rem;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.3rem;
-    }
-    .project-card {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.15rem;
-    }
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-    .project-card.hidden { display: none; }
-    .project-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-    }
-    .project-type {
-      font: 500 0.75rem var(--mono);
-      color: var(--accent);
-      background: var(--badge-bg);
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-    }
-    .project-year { font: 400 0.78rem var(--mono); color: var(--text-muted); }
-
-    /* Clickable Project Title */
-    .project-title-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      text-align: left;
-      color: var(--text);
-      font: 700 1.12rem/1.35 var(--display);
-      cursor: pointer;
-      margin-bottom: 0.65rem;
-      display: inline-flex;
-      align-items: flex-start;
-      gap: 0.45rem;
-      transition: color 0.2s;
-    }
-    .project-title-btn:hover {
-      color: var(--accent);
-    }
-    .project-title-btn .title-icon {
-      flex: none;
-      margin-top: 0.2rem;
-      color: var(--accent);
-      opacity: 0.85;
-      transition: transform 0.2s;
-    }
-    .project-title-btn:hover .title-icon {
-      transform: translate(2px, -2px);
-    }
-
-    .project-summary {
-      font-size: 0.89rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.95rem;
-    }
-    .metric-highlight {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 0.55rem 0.8rem;
-      margin-bottom: 0.95rem;
-      font: 500 0.78rem var(--mono);
-    }
-    .metric-highlight span:first-child { color: var(--text-muted); }
-    .metric-highlight strong { color: var(--accent-3); }
-
-    .pill-wrap { display: flex; flex-wrap: wrap; gap: 0.42rem; }
-    .pill {
-      font: 400 0.75rem var(--mono);
-      padding: 0.26rem 0.62rem;
-      border-radius: 6px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-    }
-    .pill:hover,
-    .pill.selected {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--badge-bg);
-    }
-
-    .project-footer {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
-    }
-    .paper-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
-    .paper-btn {
-      flex: 1;
-      min-width: 135px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.52rem 0.85rem;
-      border-radius: 8px;
-      font: 600 0.8rem var(--mono);
-      cursor: pointer;
-      text-decoration: none;
-      border: 1px solid var(--border-hover);
-      background: var(--badge-bg);
-      color: var(--accent);
-      transition: all 0.2s;
-    }
-    .paper-btn:hover {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: var(--on-accent);
-      border-color: transparent;
-    }
-    .paper-btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.52rem 0.78rem;
-      border-radius: 8px;
-      font: 500 0.78rem var(--mono);
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      transition: all 0.2s;
-    }
-    .paper-btn-secondary:hover {
-      border-color: var(--border-hover);
-      color: var(--text);
-    }
-
-    /* Interactive Engineering Sandbox */
-    .sandbox-shell {
-      padding: 1.5rem;
-    }
-    .sandbox-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 1.35rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .sandbox-tab {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 0.55rem 1rem;
-      border-radius: 9px;
-      font: 600 0.84rem var(--display);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: all 0.2s;
-    }
-    .sandbox-tab.active,
-    .sandbox-tab:hover {
-      border-color: var(--border-hover);
-      background: var(--badge-bg);
-      color: var(--accent);
-    }
-    .sandbox-panel { display: none; }
-    .sandbox-panel.active {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 1.5rem;
-      align-items: center;
-    }
-    .sim-canvas-wrap {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.85rem;
-      position: relative;
-    }
-    .sim-canvas-wrap canvas {
-      width: 100%;
-      height: 220px;
-      display: block;
-      border-radius: 8px;
-    }
-    .sim-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .sim-controls h3 {
-      font: 700 1.12rem var(--display);
-    }
-    .sim-controls p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-    .control-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      font: 500 0.8rem var(--mono);
-    }
-    .control-row input[type="range"] {
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    .algo-toggle {
-      display: flex;
-      gap: 0.5rem;
-    }
-    .algo-btn {
-      flex: 1;
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      font: 600 0.8rem var(--mono);
-      cursor: pointer;
-    }
-    .algo-btn.active {
-      background: var(--badge-bg);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Interactive Experience & Education Explorer */
-    .career-layout {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 1.35rem;
-      align-items: start;
-    }
-    .role-selector {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-    .role-tab {
-      text-align: left;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.1rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .role-tab:hover,
-    .role-tab.active {
-      border-color: var(--border-hover);
-      background: var(--bg-elevated);
-      transform: translateX(3px);
-    }
-    .role-tab.active {
-      box-shadow: inset 3px 0 0 var(--accent);
-    }
-    .role-tab-title {
-      font: 600 0.96rem var(--display);
-      color: var(--text);
-      display: block;
-    }
-    .role-tab-sub {
-      font: 400 0.78rem var(--mono);
-      color: var(--accent);
-      margin-top: 0.25rem;
-      display: block;
-    }
-    .role-detail {
-      padding: 1.65rem;
-      display: none;
-    }
-    .role-detail.active { display: block; }
-    .role-detail-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .role-detail-title { font: 700 1.25rem var(--display); }
-    .role-detail-org { font-size: 0.92rem; color: var(--text-secondary); margin-top: 0.2rem; }
-    .role-badge {
-      font: 500 0.78rem var(--mono);
-      color: var(--accent);
-      background: var(--badge-bg);
-      padding: 0.28rem 0.72rem;
-      border-radius: 999px;
-    }
-    .impact-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1.1rem;
-    }
-    .impact-item {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem;
-      font-size: 0.87rem;
-      color: var(--text-secondary);
-    }
-    .impact-item strong {
-      display: block;
-      font: 600 0.82rem var(--mono);
-      color: var(--accent);
-      margin-bottom: 0.3rem;
-    }
-
-    /* Technical Expertise Matrix */
-    .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.15rem; }
-    .bento-card { padding: 1.4rem; }
-    .bento-card h3 {
-      font: 600 0.98rem var(--display);
-      margin-bottom: 0.95rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .bento-card h3::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      flex: none;
-    }
-
-    /* Domain Switcher & Timeline Filter Pills */
-    .domain-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-    .domain-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 0.36rem 0.82rem;
-      border-radius: 999px;
-      font: 500 0.79rem var(--mono);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .domain-btn.active,
-    .domain-btn:hover {
-      background: var(--badge-bg);
-      border-color: var(--border-hover);
-      color: var(--accent);
-    }
-    .bento-card.dimmed {
-      opacity: 0.38;
-      transform: scale(0.99);
-    }
-    .role-tab.hidden-tab {
-      display: none;
-    }
-    .pdf-fallback-note {
-      padding: 0.65rem 0.9rem;
-      background: rgba(61, 209, 255, 0.08);
-      border-top: 1px solid var(--border);
-      font: 400 0.77rem var(--mono);
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    /* Certifications & Socials */
-    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1rem; }
-    .cert-card { padding: 1.25rem 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; }
-    .cert-title { font-weight: 600; font-size: 0.96rem; }
-    .cert-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.82rem; color: var(--text-muted); }
-    .cert-id { font: 400 0.76rem var(--mono); }
-    .cert-link { color: var(--accent); text-decoration: none; font-weight: 500; }
-    .cert-link:hover { text-decoration: underline; }
-
-    .social-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
-    }
-    .social-card {
-      padding: 1.2rem 1.35rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      text-decoration: none;
-    }
-    .social-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-    .social-left { display: flex; align-items: center; gap: 0.9rem; min-width: 0; }
-    .social-icon {
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      background: var(--badge-bg);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      display: flex; align-items: center; justify-content: center;
-      flex: none;
-    }
-    .social-info { display: flex; flex-direction: column; min-width: 0; }
-    .social-name { font: 600 0.96rem var(--display); color: var(--text); }
-    .social-handle { font: 400 0.79rem var(--mono); color: var(--text-muted); }
-    .social-arrow { color: var(--text-muted); font-family: var(--mono); transition: transform 0.2s, color 0.2s; }
-    .social-card:hover .social-arrow { color: var(--accent); transform: translate(2px, -2px); }
-
-    /* Quote Section */
-    .quote-section { max-width: 1120px; margin: 0 auto 3.5rem; padding: 0 1.5rem; }
-    .quote-box { padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 0.7rem; }
-    .quote-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    .quote-tag { font: 500 0.74rem var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
-    .quote-refresh {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      font: 400 0.75rem var(--mono);
-      padding: 0.28rem 0.65rem;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .quote-refresh:hover { border-color: var(--border-hover); color: var(--accent); }
-    .quote-text { font: 500 1.02rem/1.55 var(--display); color: var(--text); }
-    .quote-author { font: 400 0.8rem var(--mono); color: var(--text-muted); }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2.4rem 1.5rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-    }
-    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 0.8rem; }
-    .footer-links a { color: var(--text-secondary); text-decoration: none; }
-    .footer-links a:hover { color: var(--accent); }
-
-    /* Paper Reader Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      background: rgba(3, 6, 14, 0.82);
-      backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-dialog {
-      width: 100%;
-      max-width: 960px;
-      max-height: 92vh;
-      background: var(--bg-glass);
-      border: 1px solid var(--border-hover);
-      border-radius: 16px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .modal-header {
-      padding: 1.15rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-    .modal-kicker {
-      font: 500 0.75rem var(--mono);
-      color: var(--accent);
-      margin-bottom: 0.25rem;
-    }
-    .modal-title {
-      font: 700 1.2rem/1.3 var(--display);
-    }
-    .modal-close {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1.1rem;
-      flex: none;
-    }
-    .modal-close:hover { border-color: var(--border-hover); color: var(--accent); }
-    .modal-body {
-      padding: 1.35rem 1.5rem;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-    .modal-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem 1rem;
-    }
-    .modal-file-path {
-      font: 500 0.8rem var(--mono);
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      word-break: break-all;
-    }
-    .modal-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
-    .modal-summary-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 1rem;
-    }
-    .modal-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.1rem;
-    }
-    .modal-box h4 {
-      font: 600 0.84rem var(--mono);
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 0.55rem;
-    }
-    .modal-box p, .modal-box li {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-    .modal-box ul { padding-left: 1.1rem; }
-    .modal-box li { margin-bottom: 0.35rem; }
-    .pdf-frame-container {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #090e1a;
-      min-height: 380px;
-      display: flex;
-      flex-direction: column;
-    }
-    .pdf-frame-bar {
-      background: var(--bg-elevated);
-      padding: 0.5rem 0.9rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font: 400 0.76rem var(--mono);
-      color: var(--text-muted);
-    }
-    .pdf-iframe {
-      width: 100%;
-      height: 420px;
-      border: none;
-      background: #111827;
-    }
-    .local-preview-label {
-      cursor: pointer;
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    @media (max-width: 860px) {
-      .hero-inner { grid-template-columns: 1fr; padding-top: 3rem; }
-      .sandbox-panel.active { grid-template-columns: 1fr; }
-      .career-layout { grid-template-columns: 1fr; }
-      .modal-summary-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .brand .txt { display: none; }
-      .nav-links { flex: 1; overflow-x: auto; gap: 1rem; scrollbar-width: none; }
-      .kpi-strip { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
-    }
-  </style>
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 40px); }
+    .menu { top: 10px; margin: 14px 0 0 20px; padding: 5px; border-radius: 15px; }
+    .theme { top: 20px; right: 20px; }
+    .menu a:not(.btn) { padding-inline: 11px; }
+    .menu .btn { padding-inline: 15px; }
+    .intro { padding-block: 32px 64px; }
+    .grid { gap: 32px 18px; margin-bottom: 64px; }
+    .split { grid-template-columns: minmax(0, 1fr); padding-block: 56px; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .line { display: block; }
+  }
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .shot { aspect-ratio: 16 / 9; }
+    .line { display: flex; }
+  }
+  @media (max-width: 374px) {
+    .menu { margin-left: 12px; }
+    .menu a:not(.btn) { padding-inline: 7px; }
+    .menu .btn { padding-inline: 10px; }
+    .theme { right: 12px; }
+  }
+  @media (max-width: 520px) {
+    .jobs > li, .skills { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .skills { gap: 26px; }
+    .duties { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .figures { gap: 12px 24px; }
+    .strain { padding: 14px; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
-  <div id="progress"></div>
 
-  <nav>
-    <div class="nav-inner">
-      <a href="#top" class="brand"><span class="dot"></span><span class="txt">rummanhuda.github.io</span></a>
-      <div class="nav-links">
-        <a href="#expertise">Expertise</a>
-        <a href="#experience">Experience &amp; Education</a>
-        <a href="#projects">Research &amp; Projects</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#sandbox">Sandbox</a>
-        <a href="#socials">Socials</a>
-      </div>
-      <div class="nav-controls">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark and light theme">
-          <span id="themeIcon">☀️</span>
-          <span id="themeLabel">Light</span>
-        </button>
-      </div>
-    </div>
-  </nav>
+<button id="theme" class="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d=""/></svg></button>
+<nav class="menu" aria-label="Main">
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a class="btn" href="#contact">Contact</a>
+</nav>
 
-  <!-- Interactive Cellular Handover Hero -->
-  <header class="hero" id="top">
-    <canvas id="mesh" aria-hidden="true"></canvas>
-    <div class="hero-inner">
-      <div>
-        <div class="status-pill">
-          <i class="dot"></i> Open to Electrical &amp; Telecom Roles &bull; Montreal, QC
-        </div>
-        <h1>Md Rumman Huda Sarkar</h1>
-        <div class="hero-role">Electrical Engineer &amp; MEng ECE Candidate</div>
-        <p class="hero-summary">
-          Bridging live RAN operations (16 months at Banglalink) with graduate research in 6G Open RAN security, adaptive DSP, and high-speed network systems at Concordia University.
-        </p>
-
-        <div class="hero-actions">
-          <a href="resume.pdf" target="_blank" class="btn btn-primary">
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            Download CV (PDF)
-          </a>
-          <button class="btn icon-btn" id="copyEmailBtn" data-email="rumman3476@gmail.com" aria-label="Copy email address (rumman3476@gmail.com)" title="Copy Email: rumman3476@gmail.com">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span class="copy-toast" id="copyToast">Copied!</span>
-          </button>
-          <a href="https://github.com/rummanhuda" target="_blank" rel="noopener noreferrer" class="btn icon-btn" aria-label="GitHub Profile" title="GitHub">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/rummanhuda/" target="_blank" rel="noopener noreferrer" class="btn icon-btn" aria-label="LinkedIn Profile" title="LinkedIn">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-deck">
-        <div class="telemetry-card">
-          <div class="telemetry-header">
-            <span class="telemetry-live"><i class="dot"></i> LIVE RF HANDOVER SIMULATOR</span>
-            <span>UE-01 &bull; 5G NR</span>
-          </div>
-          <div class="telemetry-grid">
-            <div class="tele-metric">
-              <div class="tele-label">Serving Cell</div>
-              <div class="tele-val" id="hudCell">BTS-01</div>
-            </div>
-            <div class="tele-metric">
-              <div class="tele-label">RSRP Signal</div>
-              <div class="tele-val" id="hudSig">-80 dBm</div>
-              <div class="signal-bars" id="sigBars">
-                <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span>
-              </div>
-            </div>
-            <div class="tele-metric">
-              <div class="tele-label">Handovers</div>
-              <div class="tele-val" id="hudHo">0</div>
-            </div>
-          </div>
-          <div class="telemetry-hint">
-            <span>Move cursor across hero mesh to steer UE</span>
-            <span id="hudNeighbor">Target: BTS-02</span>
-          </div>
-        </div>
-
-        <div class="kpi-strip">
-          <div class="kpi-box">
-            <div class="kpi-num">16<span>+</span></div>
-            <div class="kpi-desc">Months Live RAN Ops &amp; SLA Faults</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-num">7<span>+</span></div>
-            <div class="kpi-desc">Research &amp; Hardware Reports</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-num">MEng</div>
-            <div class="kpi-desc">ECE @ Concordia (2024&ndash;2026)</div>
-          </div>
-        </div>
-      </div>
+<main class="wrap">
+  <header class="intro">
+    <img src="img/rumman.jpg" width="148" height="148" alt="Portrait of Md Rumman Huda Sarkar">
+    <p class="name">Md Rumman Huda Sarkar</p>
+    <h1>Electrical engineer working across power, telecom and electronics</h1>
+    <p class="soft">I spent 16 months in a 24/7 operations center at Banglalink, helping run a mobile network of more than 16,000 sites, then completed an MEng in Electrical and Computer Engineering at Concordia University.</p>
+    <p class="soft">Open to electrical engineering roles, from power and telecom to embedded systems and hardware. Based in Montreal and happy to relocate anywhere in Canada.</p>
+    <div class="actions">
+      <a class="btn" href="https://www.linkedin.com/in/rummanhuda/">LinkedIn</a>
+      <a class="btn" href="resume.pdf">Resume</a>
     </div>
   </header>
 
-  <main>
-    <!-- Section 1: Technical Expertise -->
-    <section id="expertise">
-      <div class="section-header">
-        <div class="section-title-group">
-          <span class="section-kicker">// Click any skill pill to filter matching project reports below</span>
-          <h2 class="section-title">Technical Expertise</h2>
-        </div>
-        <div class="domain-bar" aria-label="Domain highlight filter">
-          <button class="domain-btn active" data-domain="all">All Domains</button>
-          <button class="domain-btn" data-domain="telecom">RAN &amp; Telecom</button>
-          <button class="domain-btn" data-domain="noc">NOC &amp; Infra</button>
-          <button class="domain-btn" data-domain="eda">DSP, Code &amp; EDA</button>
-        </div>
-      </div>
-
-      <div class="bento-grid">
-        <div class="surface bento-card" data-domain-card="telecom">
-          <h3>Networking &amp; Wireless Protocols</h3>
-          <div class="pill-wrap">
-            <span class="pill" data-skill="TCP/IP">TCP/IP</span>
-            <span class="pill" data-skill="UDP">UDP</span>
-            <span class="pill" data-skill="OSPF">OSPF</span>
-            <span class="pill" data-skill="BGP">BGP</span>
-            <span class="pill" data-skill="VLANs">VLANs</span>
-            <span class="pill" data-skill="LTE / 5G">LTE / 5G</span>
-            <span class="pill" data-skill="Open RAN">Open RAN</span>
-            <span class="pill" data-skill="RET Configuration">RET Configuration</span>
-            <span class="pill" data-skill="HTTP/2 &amp; CDN">HTTP/2 &amp; CDN</span>
+  <!-- Projects: move a whole <li> block to change the order -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <ul class="grid">
+        <li>
+          <a class="shot" href="papers/Security_of_Protection_Systems_in_Smart_Grids.pdf" tabindex="-1" aria-hidden="true">
+            <span class="slides" tabindex="-1">
+              <span class="slide"><svg viewBox="0 0 440 330">
+            <path d="M125 190h35M250 190h35"/>
+            <path class="hit" d="M75 92v58M330 92v58" />
+            <path class="hit" d="M69 143l6 8 6-8M324 143l6 8 6-8"/>
+            <rect x="25" y="155" width="100" height="70" rx="6"/><rect class="key" x="160" y="155" width="90" height="70" rx="6"/><rect x="285" y="155" width="130" height="70" rx="6"/>
+            <path d="M350 225v35"/><rect x="295" y="260" width="110" height="44" rx="6"/>
+            <text x="75" y="195">Sensors</text><text class="on" x="205" y="195">Relay</text><text x="350" y="195">Network</text><text x="350" y="287">Breaker</text>
+            <text class="hit" x="82" y="80">False data</text><text class="hit" x="330" y="60">Spoofed messages</text><text class="hit" x="330" y="80">Denial of service</text>
+          </svg></span>
+              <span class="slide"><img src="img/grid-chain.jpg" alt="" loading="lazy"></span>
+              <span class="slide"><img src="img/grid-attack.jpg" alt="" loading="lazy"></span>
+            </span>
+            <span class="dots"><i class="on"></i><i></i><i></i></span>
+          </a>
+          <div class="line"><h3><a href="papers/Security_of_Protection_Systems_in_Smart_Grids.pdf">Security of protection systems in smart grids</a></h3><span class="meta">2026</span></div>
+          <p>How three cyberattacks can make a healthy relay trip wrongly, late or not at all, and a four-layer defence against them.</p>
+        </li>
+        <li>
+          <a class="shot" href="papers/Ultrasound_Elastography_Dynamic_Programming.pdf" tabindex="-1" aria-hidden="true">
+            <span class="slides" tabindex="-1">
+              <span class="slide strain"><span class="cell"><img src="img/strain-cc.png" alt=""><span><b>0.11</b>Cross-correlation</span></span><span class="cell"><img src="img/strain-dp1.png" alt=""><span><b>2.07</b>1-D method</span></span><span class="cell"><img src="img/strain-dp2.png" alt=""><span><b>4.95</b>2-D method</span></span></span>
+              <span class="slide"><img src="img/ultrasound-motion.jpg" alt="" loading="lazy"></span>
+              <span class="slide"><img src="img/ultrasound-windows.jpg" alt="" loading="lazy"></span>
+              <span class="slide"><img src="img/ultrasound-results.jpg" alt="" loading="lazy"></span>
+            </span>
+            <span class="dots"><i class="on"></i><i></i><i></i><i></i></span>
+          </a>
+          <div class="line"><h3><a href="papers/Ultrasound_Elastography_Dynamic_Programming.pdf">Finding stiff tissue in ultrasound</a></h3><span class="meta">2026</span></div>
+          <p>Dynamic programming in MATLAB to reveal a stiff lesion in a test phantom. The numbers are median contrast-to-noise ratios; higher is clearer.</p>
+        </li>
+        <li>
+          <a class="shot" href="papers/PRoJECT6821_pdf.pdf" tabindex="-1" aria-hidden="true">
+            <span class="slides" tabindex="-1">
+              <span class="slide"><svg viewBox="155 -20 480 340">
+            <path d="M320 70h120M480 100v90M570 100v90M290 225h120M490 225h40"/>
+            <rect x="180" y="40" width="140" height="60" rx="6"/><rect class="key" x="440" y="40" width="170" height="60" rx="6"/>
+            <rect x="190" y="190" width="100" height="70" rx="6"/><rect x="410" y="190" width="80" height="70" rx="6"/><rect x="530" y="190" width="80" height="70" rx="6"/>
+            <text x="250" y="75">Non-RT RIC</text><text class="on" x="525" y="75">Near-RT RIC</text>
+            <text x="240" y="230">Radio unit</text><text x="450" y="230">DU</text><text x="570" y="230">CU</text>
+            <text class="small" x="380" y="60">A1</text><text class="small" x="500" y="150">E2</text><text class="small" x="590" y="150">E2</text><text class="small" x="350" y="215">Fronthaul</text><text class="small" x="510" y="215">F1</text>
+          </svg></span>
+              <span class="slide"><svg viewBox="0 0 440 330"><rect class="key" x="20" y="28" width="130" height="50" rx="6"/><text class="on" x="85" y="59">Non-RT RIC</text><rect x="160" y="28" width="260" height="50" rx="6"/><text x="290" y="59">Privacy: federated learning</text><rect class="key" x="20" y="94" width="130" height="50" rx="6"/><text class="on" x="85" y="125">Near-RT RIC</text><rect x="160" y="94" width="260" height="50" rx="6"/><text x="290" y="125">AI security: attack defence</text><rect class="key" x="20" y="160" width="130" height="50" rx="6"/><text class="on" x="85" y="191">DU and CU</text><rect x="160" y="160" width="260" height="50" rx="6"/><text x="290" y="191">Interfaces: encryption</text><rect class="key" x="20" y="226" width="130" height="50" rx="6"/><text class="on" x="85" y="257">Radio unit</text><rect x="160" y="226" width="260" height="50" rx="6"/><text x="290" y="257">Radio hardware</text></svg></span>
+              <span class="slide"><img src="img/oran-threats.jpg" alt="" loading="lazy"></span>
+            </span>
+            <span class="dots"><i class="on"></i><i></i><i></i></span>
+          </a>
+          <div class="line"><h3><a href="papers/PRoJECT6821_pdf.pdf">Security and privacy in 6G Open RAN</a></h3><span class="meta">2026</span></div>
+          <p>A survey of how AI is used to defend open radio networks: zero-trust design, federated learning, interface security and explainable anomaly detection.</p>
+        </li>
+        <li>
+          <a class="shot" href="papers/ProjectReport_40293223.pdf" tabindex="-1" aria-hidden="true">
+            <span class="slides" tabindex="-1">
+              <span class="slide"><img src="img/spectrogram.jpg" alt="" loading="lazy"></span>
+              <span class="slide"><img src="img/noise-diagram.jpg" alt="" loading="lazy"></span>
+              <span class="slide"><img src="img/noise-waveforms.jpg" alt="" loading="lazy"></span>
+              <span class="slide"><img src="img/noise-learning.jpg" alt="" loading="lazy"></span>
+            </span>
+            <span class="dots"><i class="on"></i><i></i><i></i><i></i></span>
+          </a>
+          <div class="line"><h3><a href="papers/ProjectReport_40293223.pdf">Adaptive noise cancellation of speech</a></h3><span class="meta">2026</span></div>
+          <p>LMS and NLMS filters in Python that remove noise using a reference channel. Peak output SNR was 17.58 dB with NLMS and 15.05 dB with LMS.</p>
+        </li>
+        <li>
+          <div class="shot">
+            <span class="slides" tabindex="-1">
+              <span class="slide"><svg viewBox="0 0 440 330">
+            <path d="M220 165 90 80M220 165 90 250M220 165 350 80M220 165l130 85"/>
+            <rect class="key" x="160" y="135" width="120" height="60" rx="6"/>
+            <rect x="35" y="55" width="110" height="50" rx="6"/><rect x="35" y="225" width="110" height="50" rx="6"/><rect x="295" y="55" width="110" height="50" rx="6"/><rect x="295" y="225" width="110" height="50" rx="6"/>
+            <text class="on" x="220" y="170">Controller</text><text x="90" y="85">Replica</text><text x="90" y="255">Replica</text><text x="350" y="85">Replica</text><text x="350" y="255">Replica</text>
+          </svg></span>
+              <span class="slide"><svg viewBox="0 0 440 330"><path d="M125 135h190M125 165h190M125 195h190"/><rect x="25" y="115" width="100" height="100" rx="6"/><text x="75.0" y="171.0">Client</text><rect class="key" x="315" y="115" width="100" height="100" rx="6"/><text class="on" x="365.0" y="171.0">Server</text><text class="small" x="220" y="127">Stream 1</text><text class="small" x="220" y="157">Stream 2</text><text class="small" x="220" y="187">Stream 3</text><text class="small" x="220" y="250">HTTP/2: many requests, one connection</text></svg></span>
+              <span class="slide"><svg viewBox="0 0 440 330"><path d="M145 145 180 100M260 100l35 45M145 185h150"/><rect x="35" y="140" width="110" height="55" rx="6"/><text x="90.0" y="173.5">Client</text><rect class="key" x="160" y="45" width="120" height="55" rx="6"/><text class="on" x="220.0" y="78.5">Controller</text><rect x="295" y="140" width="110" height="55" rx="6"/><text x="350.0" y="173.5">Replica</text><text class="small" x="110" y="115">1. Request</text><text class="small" x="330" y="115">2. Chosen</text><text class="small" x="220" y="208">3. Content</text></svg></span>
+            </span>
+            <span class="dots"><i class="on"></i><i></i><i></i></span>
           </div>
-        </div>
-
-        <div class="surface bento-card" data-domain-card="noc">
-          <h3>NOC &amp; Network Monitoring</h3>
-          <div class="pill-wrap">
-            <span class="pill" data-skill="Incident &amp; Fault Management">Incident &amp; Fault Mgmt</span>
-            <span class="pill" data-skill="Alarm &amp; KPI Analysis">Alarm &amp; KPI Analysis</span>
-            <span class="pill" data-skill="Root Cause Analysis (RCA)">Root Cause Analysis</span>
-            <span class="pill" data-skill="SLA Compliance">SLA Compliance</span>
-            <span class="pill" data-skill="SNMP">SNMP</span>
-            <span class="pill" data-skill="Grafana">Grafana</span>
-            <span class="pill" data-skill="Nagios / Zabbix">Nagios / Zabbix</span>
+          <div class="line"><h3>Content delivery network</h3><span class="meta">2025</span></div>
+          <p>Replica servers over HTTP/2, with a central controller that balances load and picks which replica answers each request.</p>
+        </li>
+        <li>
+          <a class="shot" href="papers/Project%20Report_COEN%206711.pdf" tabindex="-1" aria-hidden="true">
+            <span class="slides" tabindex="-1">
+              <span class="slide"><img src="img/smart-home.jpg" alt="" loading="lazy"></span>
+              <span class="slide"><img src="img/smart-home-alerts.jpg" alt="" loading="lazy"></span>
+              <span class="slide"><img src="img/smart-home-circuit.jpg" alt="" loading="lazy"></span>
+            </span>
+            <span class="dots"><i class="on"></i><i></i><i></i></span>
+          </a>
+          <div class="line"><h3><a href="papers/Project%20Report_COEN%206711.pdf">Smart home monitor on an STM32</a></h3><span class="meta">2025</span></div>
+          <p>Reads temperature, light, motion and gas sensors on an Arm Cortex-M4 and sends alerts to your phone over Wi&#8209;Fi.</p>
+        </li>
+        <li>
+          <a class="shot" href="papers/QualNet_Wireless_Network_Report.pdf" tabindex="-1" aria-hidden="true">
+            <span class="slides" tabindex="-1">
+              <span class="slide white"><img src="img/qualnet-topology.jpg" alt="" loading="lazy"></span>
+              <span class="slide"><img src="img/qualnet-cts.jpg" alt="" loading="lazy"></span>
+              <span class="slide"><img src="img/qualnet-received.jpg" alt="" loading="lazy"></span>
+            </span>
+            <span class="dots"><i class="on"></i><i></i><i></i></span>
+          </a>
+          <div class="line"><h3><a href="papers/QualNet_Wireless_Network_Report.pdf">Wireless multi-hop network simulation</a></h3><span class="meta">2025</span></div>
+          <p>Four routed subnetworks in QualNet 8.2, comparing TCP with UDP and measuring what Rayleigh fading does to traffic.</p>
+        </li>
+        <li>
+          <a class="shot" href="papers/VLSI%20final%20Project_IEEE%20format.pdf" tabindex="-1" aria-hidden="true">
+            <span class="slides" tabindex="-1">
+              <span class="slide white"><img src="img/shift-register.png" alt="" loading="lazy"></span>
+              <span class="slide"><img src="img/register-flipflop.jpg" alt="" loading="lazy"></span>
+              <span class="slide"><img src="img/register-schematic.jpg" alt="" loading="lazy"></span>
+            </span>
+            <span class="dots"><i class="on"></i><i></i><i></i></span>
+          </a>
+          <div class="line"><h3><a href="papers/VLSI%20final%20Project_IEEE%20format.pdf">4-bit bi-directional shift register</a></h3><span class="meta">2024</span></div>
+          <p>Full-custom CMOS design in Cadence Virtuoso, from schematic to a layout that passed DRC and LVS. <a href="papers/VLSI%20PROJECT_IMG.pdf">See all schematics and layouts</a></p>
+        </li>
+        <li>
+          <div class="shot">
+            <span class="slides" tabindex="-1">
+              <span class="slide"><svg viewBox="0 0 440 330">
+            <path d="M140 165h60M260 165 320 70M260 165h60M260 165l60 95"/>
+            <rect x="35" y="135" width="105" height="60" rx="6"/><rect class="key" x="180" y="135" width="100" height="60" rx="6"/>
+            <rect x="320" y="45" width="90" height="50" rx="6"/><rect x="320" y="140" width="90" height="50" rx="6"/><rect x="320" y="235" width="90" height="50" rx="6"/>
+            <text x="87" y="170">Backbone</text><text class="on" x="230" y="170">Access</text><text x="365" y="75">Home</text><text x="365" y="170">Office</text><text x="365" y="265">Home</text>
+          </svg></span>
+              <span class="slide"><svg viewBox="0 0 440 330"><path d="M130 165h20M130 150l20-75M130 180l20 75M300 75l20 75M300 165h20M300 255l20-75"/><rect x="25" y="137" width="105" height="56" rx="6"/><text x="77.5" y="171">Backbone</text><rect class="key" x="150" y="50" width="150" height="50" rx="6"/><text class="on" x="225" y="81">Optical fibre</text><rect class="key" x="150" y="140" width="150" height="50" rx="6"/><text class="on" x="225" y="171">Microwave</text><rect class="key" x="150" y="230" width="150" height="50" rx="6"/><text class="on" x="225" y="261">Fixed wireless</text><rect x="320" y="137" width="95" height="56" rx="6"/><text x="367.5" y="171">Homes</text></svg></span>
+            </span>
+            <span class="dots"><i class="on"></i><i></i></span>
           </div>
-        </div>
+          <div class="line"><h3>Last-mile high-speed communication</h3><span class="meta">2021 to 2022</span></div>
+          <p>BSc research comparing optical fibre, microwave and fixed wireless for last-mile connections in Bangladesh, with deployment and policy recommendations.</p>
+        </li>
+    </ul>
+  </section>
 
-        <div class="surface bento-card" data-domain-card="noc">
-          <h3>Systems &amp; Infrastructure</h3>
-          <div class="pill-wrap">
-            <span class="pill" data-skill="Linux">Linux (Ubuntu / RHEL)</span>
-            <span class="pill" data-skill="Windows Server">Windows Server</span>
-            <span class="pill" data-skill="Active Directory">Active Directory</span>
-            <span class="pill" data-skill="Bash Scripting">Bash Scripting</span>
-            <span class="pill" data-skill="PowerShell">PowerShell</span>
-            <span class="pill" data-skill="Docker">Docker &amp; VMware</span>
-          </div>
-        </div>
-
-        <div class="surface bento-card" data-domain-card="eda">
-          <h3>Programming, Simulation &amp; EDA</h3>
-          <div class="pill-wrap">
-            <span class="pill" data-skill="Python">Python</span>
-            <span class="pill" data-skill="C++">C++</span>
-            <span class="pill" data-skill="MATLAB">MATLAB</span>
-            <span class="pill" data-skill="QualNet 8.2">QualNet 8.2</span>
-            <span class="pill" data-skill="Cadence Virtuoso">Cadence Virtuoso</span>
-            <span class="pill" data-skill="Signal Processing">Signal Processing</span>
-            <span class="pill" data-skill="STM32 / ESP32">STM32 / ESP32</span>
-            <span class="pill" data-skill="VLSI Design">VLSI Design</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Experience & Education -->
-    <section id="experience">
-      <div class="section-header">
-        <div class="section-title-group">
-          <span class="section-kicker">// Select a role or degree to inspect key outcomes</span>
-          <h2 class="section-title">Experience &amp; Education</h2>
-        </div>
-        <div class="domain-bar" aria-label="Filter timeline category">
-          <button class="domain-btn active" data-career-filter="all">All Timeline (4)</button>
-          <button class="domain-btn" data-career-filter="work">Work Experience (2)</button>
-          <button class="domain-btn" data-career-filter="education">Education (2)</button>
-        </div>
-      </div>
-
-      <div class="career-layout">
-        <div class="role-selector" role="tablist">
-          <button class="role-tab active" data-role="banglalink" data-career-type="work">
-            <span class="role-tab-title">RAN &amp; Telecom Engineer</span>
-            <span class="role-tab-sub">Jan 2023 &ndash; Apr 2024 &bull; Banglalink</span>
-          </button>
-          <button class="role-tab" data-role="qualcomm" data-career-type="work">
-            <span class="role-tab-title">Brand Advocate (Qualcomm)</span>
-            <span class="role-tab-sub">Jul 2024 &ndash; Present &bull; Canada</span>
-          </button>
-          <button class="role-tab" data-role="concordia" data-career-type="education">
-            <span class="role-tab-title">MEng, Electrical &amp; Computer Eng.</span>
-            <span class="role-tab-sub">2024 &ndash; 2026 &bull; Concordia Univ.</span>
-          </button>
-          <button class="role-tab" data-role="aust" data-career-type="education">
-            <span class="role-tab-title">BSc, Electrical &amp; Electronics Eng.</span>
-            <span class="role-tab-sub">2017 &ndash; 2022 &bull; AUST</span>
-          </button>
-        </div>
-
-        <!-- Role 1 (Primary): RAN & Telecom Engineer -->
-        <div class="surface role-detail active" id="role-banglalink">
-          <div class="role-detail-head">
-            <div>
-              <div class="role-detail-title">RAN &amp; Telecom Engineer</div>
-              <div class="role-detail-org">Banglalink Digital Communications Ltd &bull; National RAN Operations</div>
-            </div>
-            <span class="role-badge">Jan 2023 &ndash; Apr 2024 (16 Mos)</span>
-          </div>
-          <div class="impact-cards">
-            <div class="impact-item">
-              <strong>Level-1 RAN Maintenance</strong>
-              Executed Remote Electrical Tilt (RET) optimization, BTS software upgrades, and alarm logic reconfigurations across live cellular sites.
-            </div>
-            <div class="impact-item">
-              <strong>SLA Fault &amp; KPI Surveillance</strong>
-              Triaged real-time RAN element alarms by SLA severity, tracking throughput, drop rates, and accessibility KPIs.
-            </div>
-            <div class="impact-item">
-              <strong>Root Cause Analysis (RCA)</strong>
-              Diagnosed site/cell outages and coordinated emergency field recovery workflows with multi-vendor engineering teams.
-            </div>
-          </div>
-          <div class="pill-wrap">
-            <span class="pill" data-skill="LTE / 5G">LTE / 5G RAN</span>
-            <span class="pill" data-skill="RET Configuration">RET Configuration</span>
-            <span class="pill" data-skill="Root Cause Analysis (RCA)">Root Cause Analysis</span>
-            <span class="pill" data-skill="Alarm &amp; KPI Analysis">Alarm &amp; KPI Analysis</span>
-          </div>
-        </div>
-
-        <!-- Role 2: Brand Advocate (Qualcomm) -->
-        <div class="surface role-detail" id="role-qualcomm">
-          <div class="role-detail-head">
-            <div>
-              <div class="role-detail-title">Brand Advocate (Qualcomm)</div>
-              <div class="role-detail-org">Channel Partners Solutions LLC &bull; Montreal, Canada</div>
-            </div>
-            <span class="role-badge">July 2024 &ndash; Ongoing</span>
-          </div>
-          <div class="impact-cards">
-            <div class="impact-item">
-              <strong>Technical Advisory</strong>
-              Advised retail partners and end-users on Snapdragon SoC architecture, connectivity capabilities, and on-device AI features.
-            </div>
-            <div class="impact-item">
-              <strong>Live Product Demos</strong>
-              Executed interactive hardware demonstrations and reported structured field feedback to channel operations.
-            </div>
-          </div>
-        </div>
-
-        <!-- Role 3 -->
-        <div class="surface role-detail" id="role-concordia">
-          <div class="role-detail-head">
-            <div>
-              <div class="role-detail-title">Master of Engineering (MEng), Electrical &amp; Computer Engineering</div>
-              <div class="role-detail-org">Concordia University &bull; Montreal, QC, Canada</div>
-            </div>
-            <span class="role-badge">Sep 2024 &ndash; Dec 2026</span>
-          </div>
-          <div class="impact-cards">
-            <div class="impact-item">
-              <strong>Graduate Focus</strong>
-              6G Open RAN security, adaptive digital signal processing, high-speed content delivery networks, and custom VLSI design.
-            </div>
-            <div class="impact-item">
-              <strong>Leadership</strong>
-              Completed the GradProSkills Graduate Leadership Program (Sep 2024).
-            </div>
-          </div>
-        </div>
-
-        <!-- Role 4 -->
-        <div class="surface role-detail" id="role-aust">
-          <div class="role-detail-head">
-            <div>
-              <div class="role-detail-title">Bachelor of Science (BSc), Electrical &amp; Electronics Engineering</div>
-              <div class="role-detail-org">Ahsanullah University of Science and Technology</div>
-            </div>
-            <span class="role-badge">2017 &ndash; 2022</span>
-          </div>
-          <div class="impact-cards">
-            <div class="impact-item">
-              <strong>Core Foundation</strong>
-              Telecommunication engineering, electromagnetics, digital electronics, power systems, and communication theory.
-            </div>
-            <div class="impact-item">
-              <strong>Capstone Research</strong>
-              Authored thesis on scalable last-mile high-speed broadband architectures and regulatory frameworks.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Research and Projects -->
-    <section id="projects">
-      <div class="section-header">
-        <div class="section-title-group">
-          <span class="section-kicker">// Click any title or button to open its full report</span>
-          <h2 class="section-title">Research and Projects</h2>
-        </div>
-        <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">All (7)</button>
-          <button class="filter-btn" data-filter="research">6G &amp; Research</button>
-          <button class="filter-btn" data-filter="simulation">Networks &amp; Simulation</button>
-          <button class="filter-btn" data-filter="dsp">Signal Processing</button>
-          <button class="filter-btn" data-filter="hardware">Embedded &amp; VLSI</button>
-        </div>
-      </div>
-
-      <div class="active-skill-banner" id="skillFilterBanner">
-        <span id="skillFilterText">Filtering by skill: Python</span>
-        <button class="clear-skill-btn" id="clearSkillFilter">Clear Skill Filter &times;</button>
-      </div>
-
-      <div class="projects-grid" id="projectsGrid">
-        <!-- Project 1 -->
-        <article class="surface project-card" data-category="dsp" data-project-id="anc">
+  <section id="experience" class="split">
+    <h2>Experience</h2>
+      <ul class="jobs">
+        <li>
+          <span class="meta">Jul 2024 to now</span>
           <div>
-            <div class="project-meta">
-              <span class="project-type">Signal Processing</span>
-              <span class="project-year">Apr &ndash; May 2026</span>
-            </div>
-            <button class="project-title-btn" data-open-paper="anc">
-              <span>Adaptive Noise Cancellation of Speech Using LMS and NLMS Algorithms</span>
-              <svg class="title-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </button>
-            <p class="project-summary">
-              Implemented adaptive FIR noise cancellation filters in Python to suppress additive acoustic noise using a correlated reference channel.
-            </p>
-            <div class="metric-highlight">
-              <span>Peak Output SNR (NLMS vs LMS)</span>
-              <strong>17.58 dB vs 15.05 dB</strong>
-            </div>
+            <h3>Brand Advocate, Qualcomm</h3>
+            <p class="meta">Channel Partners Solutions, Montreal</p>
+            <dl class="duties">
+              <div><dt>Advice</dt><dd>Hardware, technical specifications and wireless trade-offs for partners and clients.</dd></div>
+              <div><dt>Support</dt><dd>Live product demos, plus Tier 1 and Tier 2 troubleshooting of hardware and software.</dd></div>
+            </dl>
           </div>
-          <div class="project-footer">
-            <div class="pill-wrap">
-              <span class="pill" data-skill="Python">Python</span>
-              <span class="pill" data-skill="Signal Processing">Signal Processing</span>
-              <span class="pill" data-skill="LMS / NLMS">LMS / NLMS</span>
-            </div>
-            <div class="paper-actions">
-              <button class="paper-btn" data-open-paper="anc">📄 Read Paper (PDF)</button>
-              <a class="paper-btn-secondary" href="papers/ProjectReport_40293223.pdf" target="_blank" rel="noopener" title="Open direct PDF file">Direct PDF &nearr;</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="surface project-card" data-category="research" data-project-id="oran6g">
+        </li>
+        <li>
+          <span class="meta">Jan 2023 to Apr 2024</span>
           <div>
-            <div class="project-meta">
-              <span class="project-type">6G / Open RAN Research</span>
-              <span class="project-year">Apr &ndash; May 2026</span>
-            </div>
-            <button class="project-title-btn" data-open-paper="oran6g">
-              <span>Security and Privacy in Emerging 6G Networks: A Survey of AI-Driven Solutions for Open RAN</span>
-              <svg class="title-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </button>
-            <p class="project-summary">
-              Comprehensive survey evaluating AI-driven defenses across disaggregated 6G Open RAN interfaces, including Zero-Trust architectures, Federated Learning, and XAI anomaly detection.
-            </p>
-            <div class="metric-highlight">
-              <span>Focus Areas</span>
-              <strong>E2/A1/O1 Interfaces &bull; ZTA &bull; FL</strong>
-            </div>
+            <h3>Network Operations Engineer</h3>
+            <p class="meta">Banglalink Digital Communications, Dhaka, Bangladesh</p>
+            <ul class="figures">
+              <li><b>16,000+</b> network sites</li>
+              <li><b>43 million+</b> subscribers</li>
+              <li><b>24/7</b> operations center</li>
+            </ul>
+            <dl class="duties">
+              <div><dt>Fault management</dt><dd>Diagnosed and prioritized faults across BTS, BSC and eNodeB equipment to meet uptime targets.</dd></div>
+              <div><dt>Performance</dt><dd>Tracked call setup success, drop call rate and throughput, and traced the root causes of outages.</dd></div>
+              <div><dt>Maintenance</dt><dd>Carried out remote antenna tilt changes, base station software upgrades and alarm logic changes.</dd></div>
+              <div><dt>Coordination</dt><dd>Worked with field teams and vendors on repairs, planned maintenance and bringing new sites into service.</dd></div>
+            </dl>
           </div>
-          <div class="project-footer">
-            <div class="pill-wrap">
-              <span class="pill" data-skill="Open RAN">Open RAN</span>
-              <span class="pill" data-skill="LTE / 5G">6G / 5G</span>
-              <span class="pill" data-skill="AI Security">AI Security</span>
-            </div>
-            <div class="paper-actions">
-              <button class="paper-btn" data-open-paper="oran6g">📄 Read Paper (PDF)</button>
-              <a class="paper-btn-secondary" href="papers/PRoJECT6821_pdf.pdf" target="_blank" rel="noopener">Direct PDF &nearr;</a>
-            </div>
-          </div>
-        </article>
+        </li>
+      </ul>
+  </section>
 
-        <!-- Project 3 -->
-        <article class="surface project-card" data-category="simulation" data-project-id="cdn">
+  <section class="split">
+    <h2>Education</h2>
+      <ul class="jobs">
+        <li>
+          <span class="meta">Sep 2024 to Dec 2026</span>
           <div>
-            <div class="project-meta">
-              <span class="project-type">Network Architecture</span>
-              <span class="project-year">Sep &ndash; Dec 2025</span>
-            </div>
-            <button class="project-title-btn" data-open-paper="cdn">
-              <span>Content Delivery Network Design and Implementation</span>
-              <svg class="title-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </button>
-            <p class="project-summary">
-              Engineered a distributed CDN using HTTP/2 multiplexed streams and a centralized load-balancing controller to route traffic across edge replica servers.
-            </p>
-            <div class="metric-highlight">
-              <span>Transport &amp; Routing</span>
-              <strong>HTTP/2 Multiplexing &bull; Edge LB</strong>
-            </div>
+            <h3>MEng, Electrical and Computer Engineering</h3>
+            <p class="meta">Concordia University, Montreal</p>
           </div>
-          <div class="project-footer">
-            <div class="pill-wrap">
-              <span class="pill" data-skill="HTTP/2 &amp; CDN">HTTP/2 &amp; CDN</span>
-              <span class="pill" data-skill="TCP/IP">TCP/IP</span>
-              <span class="pill" data-skill="Python">Python</span>
-            </div>
-            <div class="paper-actions">
-              <button class="paper-btn" data-open-paper="cdn">📄 Read Report (PDF)</button>
-              <a class="paper-btn-secondary" href="papers/Project Report_COEN 6711.pdf" target="_blank" rel="noopener">Direct PDF &nearr;</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article class="surface project-card" data-category="hardware" data-project-id="stm32">
+        </li>
+        <li>
+          <span class="meta">Jan 2017 to May 2022</span>
           <div>
-            <div class="project-meta">
-              <span class="project-type">Embedded IoT</span>
-              <span class="project-year">Oct &ndash; Dec 2025</span>
-            </div>
-            <button class="project-title-btn" data-open-paper="stm32">
-              <span>Smart Home Automation System on a Cortex-M4 STM32 Microcontroller</span>
-              <svg class="title-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </button>
-            <p class="project-summary">
-              Real-time multi-sensor environmental &amp; safety monitor on ARM Cortex-M4 STM32 (temperature, light, PIR motion, gas) dispatching instant ntfy mobile push alerts.
-            </p>
-            <div class="metric-highlight">
-              <span>Hardware Platform</span>
-              <strong>ARM Cortex-M4 &bull; ESP32 &bull; ntfy</strong>
-            </div>
+            <h3>BSc, Electrical and Electronic Engineering</h3>
+            <p class="meta">Ahsanullah University of Science and Technology, Dhaka, Bangladesh</p>
           </div>
-          <div class="project-footer">
-            <div class="pill-wrap">
-              <span class="pill" data-skill="STM32 / ESP32">STM32 / ESP32</span>
-              <span class="pill" data-skill="C++">C++</span>
-            </div>
-            <div class="paper-actions">
-              <button class="paper-btn" data-open-paper="stm32">📄 Project Brief &amp; Docs</button>
-            </div>
-          </div>
-        </article>
+        </li>
+      </ul>
+  </section>
 
-        <!-- Project 5 -->
-        <article class="surface project-card" data-category="simulation" data-project-id="qualnet">
-          <div>
-            <div class="project-meta">
-              <span class="project-type">Wireless Simulation</span>
-              <span class="project-year">Feb &ndash; Apr 2025</span>
-            </div>
-            <button class="project-title-btn" data-open-paper="qualnet">
-              <span>Wireless Multi-Hop Network Design &amp; Simulation (QualNet 8.2)</span>
-              <svg class="title-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </button>
-            <p class="project-summary">
-              Benchmarked TCP vs. UDP throughput, end-to-end delay, retransmissions, and Rayleigh fading degradation across four routed wireless subnetworks.
-            </p>
-            <div class="metric-highlight">
-              <span>Channel &amp; Protocol Analysis</span>
-              <strong>4 Subnets &bull; Rayleigh Fading</strong>
-            </div>
-          </div>
-          <div class="project-footer">
-            <div class="pill-wrap">
-              <span class="pill" data-skill="QualNet 8.2">QualNet 8.2</span>
-              <span class="pill" data-skill="TCP/IP">TCP/UDP</span>
-            </div>
-            <div class="paper-actions">
-              <button class="paper-btn" data-open-paper="qualnet">📄 Read Simulation Report</button>
-            </div>
-          </div>
-        </article>
+  <section class="split">
+    <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Networking and protocols</dt><dd>TCP/IP, UDP, OSPF, BGP, static routing, VLANs, STP, subnetting, ARP, ICMP, DNS, DHCP, VPN, ACLs, LAN and WAN</dd></div>
+        <div><dt>Network operations</dt><dd>24/7 surveillance, incident and fault management, alarm correlation, KPI monitoring, root cause analysis, SLA compliance, SNMP, Grafana, Nagios, Zabbix, Jira</dd></div>
+        <div><dt>Wireless and telecom</dt><dd>LTE and 5G, RAN, Open RAN, BTS, BSC and NodeB operations, RET configuration, microwave backhaul, optical last mile</dd></div>
+        <div><dt>Hardware and signal processing</dt><dd>Cadence Virtuoso, VLSI design, STM32, ESP32, digital signal processing</dd></div>
+        <div><dt>Programming and tools</dt><dd>Python, Pandas, C++, MATLAB, QualNet, Wireshark, Cisco Catalyst CLI, Git and GitHub</dd></div>
+        <div><dt>Systems</dt><dd>Linux (Ubuntu, RHEL), Windows Server, Active Directory, Bash, PowerShell, VMware vSphere, VirtualBox, Docker</dd></div>
+      </dl>
+  </section>
 
-        <!-- Project 6 -->
-        <article class="surface project-card" data-category="hardware" data-project-id="vlsi">
-          <div>
-            <div class="project-meta">
-              <span class="project-type">VLSI Circuit Design</span>
-              <span class="project-year">Oct &ndash; Dec 2024</span>
-            </div>
-            <button class="project-title-btn" data-open-paper="vlsi">
-              <span>Bi-directional SISO Shift Register Using D Flip-Flops (IEEE Format)</span>
-              <svg class="title-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </button>
-            <p class="project-summary">
-              Full custom schematic-to-layout design in Cadence Virtuoso driving a 50 &Omega; || 10 pF off-chip load with 3-stage buffered interconnect and post-layout PEX verification at 25 MHz.
-            </p>
-            <div class="metric-highlight">
-              <span>Verification Flow</span>
-              <strong>DRC / LVS / PEX @ 25 MHz</strong>
-            </div>
-          </div>
-          <div class="project-footer">
-            <div class="pill-wrap">
-              <span class="pill" data-skill="Cadence Virtuoso">Cadence Virtuoso</span>
-              <span class="pill" data-skill="VLSI Design">VLSI Design</span>
-            </div>
-            <div class="paper-actions">
-              <button class="paper-btn" data-open-paper="vlsi">📄 IEEE Paper (PDF)</button>
-              <a class="paper-btn-secondary" href="papers/VLSI PROJECT_IMG.pdf" target="_blank" rel="noopener" title="View Layout & Schematic Figures">Layouts PDF &nearr;</a>
-            </div>
-          </div>
-        </article>
+  <section class="split">
+    <h2>Certificates</h2>
+      <ul class="certs">
+        <li><div><a href="https://app-ca.clickdimensions.com/blob/concordiaca-a8jj7/files/md.rummansarkar_gpld147.pdf">Graduate Leadership Program</a><span class="soft">GradProSkills, Concordia University</span></div><time>Sep 2024</time></li>
+        <li><div><a href="https://www.coursera.org/account/accomplishments/verify/DEABBQZ7LFRT">Business Analytics with Excel: Elementary to Advanced</a><span class="soft">Johns Hopkins University</span></div><time>May 2024</time></li>
+        <li><div><a href="https://www.coursera.org/account/accomplishments/certificate/C5SQAMLHJ6LT">Crash Course on Python</a><span class="soft">Google</span></div><time>May 2023</time></li>
+        <li><div><a href="https://www.coursera.org/account/accomplishments/certificate/PBQ336K2T3WW">Electric Industry Operations and Markets</a><span class="soft">Coursera</span></div><time>Dec 2022</time></li>
+      </ul>
+  </section>
 
-        <!-- Project 7 -->
-        <article class="surface project-card" data-category="research" data-project-id="lastmile">
-          <div>
-            <div class="project-meta">
-              <span class="project-type">Telecom Infrastructure</span>
-              <span class="project-year">2021 &ndash; 2022</span>
-            </div>
-            <button class="project-title-btn" data-open-paper="lastmile">
-              <span>Last Mile Solution for High-Speed Communication Systems</span>
-              <svg class="title-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </button>
-            <p class="project-summary">
-              Evaluated last-mile broadband bottlenecks in Bangladesh and proposed scalable fiber/wireless access architectures alongside regulatory deployment frameworks.
-            </p>
-            <div class="metric-highlight">
-              <span>Scope</span>
-              <strong>BSc Thesis &bull; Access Topology</strong>
-            </div>
-          </div>
-          <div class="project-footer">
-            <div class="pill-wrap">
-              <span class="pill" data-skill="LTE / 5G">Broadband Access</span>
-              <span class="pill" data-skill="LAN/WAN">Telecom Policy</span>
-            </div>
-            <div class="paper-actions">
-              <button class="paper-btn" data-open-paper="lastmile">📄 Thesis Report</button>
-              <a class="paper-btn-secondary" href="papers/Telecom Project.docx" target="_blank" rel="noopener">DOCX File &nearr;</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Section 4: Certifications -->
-    <section id="certifications">
-      <div class="section-header">
-        <div class="section-title-group">
-          <span class="section-kicker">// Verified credentials</span>
-          <h2 class="section-title">Certifications</h2>
-        </div>
-      </div>
-
-      <div class="cert-grid">
-        <div class="surface cert-card">
-          <div class="cert-title">Graduate Leadership Program</div>
-          <div class="cert-footer"><span>Concordia University</span><span>Sep 2024</span></div>
-          <div class="cert-footer"><span class="cert-id">GradProSkills</span><a class="cert-link" href="https://app-ca.clickdimensions.com/blob/concordiaca-a8jj7/files/md.rummansarkar_gpld147.pdf" target="_blank" rel="noopener">View credential &nearr;</a></div>
-        </div>
-
-        <div class="surface cert-card">
-          <div class="cert-title">Business Analytics with Excel: Elementary to Advanced</div>
-          <div class="cert-footer"><span>Johns Hopkins University</span><span>May 2024</span></div>
-          <div class="cert-footer"><span class="cert-id">ID DEABBQZ7LFRT</span><a class="cert-link" href="https://www.coursera.org/account/accomplishments/verify/DEABBQZ7LFRT" target="_blank" rel="noopener">View credential &nearr;</a></div>
-        </div>
-
-        <div class="surface cert-card">
-          <div class="cert-title">Crash Course on Python</div>
-          <div class="cert-footer"><span>Google</span><span>May 2023</span></div>
-          <div class="cert-footer"><span class="cert-id">ID C5SQAMLHJ6LT</span><a class="cert-link" href="https://www.coursera.org/account/accomplishments/certificate/C5SQAMLHJ6LT" target="_blank" rel="noopener">View credential &nearr;</a></div>
-        </div>
-
-        <div class="surface cert-card">
-          <div class="cert-title">Electric Industry Operations and Markets</div>
-          <div class="cert-footer"><span>Coursera</span><span>Dec 2022</span></div>
-          <div class="cert-footer"><span class="cert-id">ID PBQ336K2T3WW</span><a class="cert-link" href="https://www.coursera.org/account/accomplishments/certificate/PBQ336K2T3WW" target="_blank" rel="noopener">View credential &nearr;</a></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: Interactive Engineering Sandbox (Final Main Section) -->
-    <section id="sandbox">
-      <div class="section-header">
-        <div class="section-title-group">
-          <span class="section-kicker">// Interactive simulations inspired by my coursework &amp; projects</span>
-          <h2 class="section-title">Engineering Sandbox</h2>
-        </div>
-      </div>
-
-      <div class="surface sandbox-shell">
-        <div class="sandbox-tabs">
-          <button class="sandbox-tab active" data-sandbox="dsp">
-            <span>〰️</span> LMS vs. NLMS Speech Denoiser Lab
-          </button>
-          <button class="sandbox-tab" data-sandbox="cdn">
-            <span>🌐</span> HTTP/2 CDN Edge Load-Balancer Simulator
-          </button>
-        </div>
-
-        <!-- Sandbox Tab A: DSP LMS/NLMS -->
-        <div class="sandbox-panel active" id="panel-dsp">
-          <div class="sim-canvas-wrap">
-            <canvas id="dspCanvas"></canvas>
-          </div>
-          <div class="sim-controls">
-            <h3>Real-Time Speech Denoising</h3>
-            <p>Toggle between Normalized LMS (NLMS) and standard LMS, and adjust input noise power and decorrelation delay to see live waveform suppression and Output SNR.</p>
-            <div class="algo-toggle">
-              <button class="algo-btn active" id="btnNlms">NLMS (17.58 dB Peak)</button>
-              <button class="algo-btn" id="btnLms">LMS (15.05 dB Peak)</button>
-            </div>
-            <div class="control-row">
-              <label for="noiseSlider">Input Noise Power: <span id="noiseVal">65%</span></label>
-              <input type="range" id="noiseSlider" min="15" max="100" value="65" />
-            </div>
-            <div class="control-row">
-              <label for="delaySlider">Decorrelation Delay (Samples): <span id="delayVal">4</span></label>
-              <input type="range" id="delaySlider" min="1" max="16" value="4" />
-            </div>
-            <div class="metric-highlight">
-              <span>Simulated Output SNR</span>
-              <strong id="snrReadout">17.58 dB</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sandbox Tab B: CDN Load Balancer -->
-        <div class="sandbox-panel" id="panel-cdn">
-          <div class="sim-canvas-wrap">
-            <canvas id="cdnCanvas"></canvas>
-          </div>
-          <div class="sim-controls">
-            <h3>Edge Replica Traffic Routing</h3>
-            <p>Dispatch HTTP/2 multiplexed client bursts across Montreal, Toronto, and Ashburn edge nodes, switch routing policies, or simulate a regional node outage.</p>
-            <div class="algo-toggle">
-              <button class="algo-btn active" id="btnPolicyLeast">Least-Latency</button>
-              <button class="algo-btn" id="btnPolicyRR">Round-Robin</button>
-            </div>
-            <div class="algo-toggle">
-              <button class="algo-btn active" id="btnBurst">+ Send 15 HTTP/2 Streams</button>
-              <button class="algo-btn" id="btnOutage">Toggle Toronto Outage</button>
-              <button class="algo-btn" id="btnResetCdn">Reset</button>
-            </div>
-            <div class="metric-highlight">
-              <span>Avg Edge Latency &bull; Active Streams</span>
-              <strong id="cdnLatency">12.4 ms &bull; 0 streams</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Socials & Direct Contact -->
-    <section id="socials">
-      <div class="section-header">
-        <div class="section-title-group">
-          <span class="section-kicker">// Connect across platforms</span>
-          <h2 class="section-title">Socials &amp; Channels</h2>
-        </div>
-      </div>
-
-      <div class="social-grid">
-        <a class="surface social-card" href="https://www.linkedin.com/in/rummanhuda/" target="_blank" rel="noopener noreferrer">
-          <div class="social-left">
-            <div class="social-icon" aria-hidden="true">
-              <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
-            </div>
-            <div class="social-info">
-              <span class="social-name">LinkedIn</span>
-              <span class="social-handle">/in/rummanhuda</span>
-            </div>
-          </div>
-          <span class="social-arrow">&nearr;</span>
-        </a>
-
-        <a class="surface social-card" href="https://github.com/rummanhuda" target="_blank" rel="noopener noreferrer">
-          <div class="social-left">
-            <div class="social-icon" aria-hidden="true">
-              <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-            </div>
-            <div class="social-info">
-              <span class="social-name">GitHub</span>
-              <span class="social-handle">@rummanhuda</span>
-            </div>
-          </div>
-          <span class="social-arrow">&nearr;</span>
-        </a>
-
-        <a class="surface social-card" href="https://www.youtube.com/@rumman_huda" target="_blank" rel="noopener noreferrer">
-          <div class="social-left">
-            <div class="social-icon" aria-hidden="true">
-              <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </div>
-            <div class="social-info">
-              <span class="social-name">YouTube</span>
-              <span class="social-handle">@rumman_huda</span>
-            </div>
-          </div>
-          <span class="social-arrow">&nearr;</span>
-        </a>
-
-        <a class="surface social-card" href="https://www.instagram.com/rumman_huda/" target="_blank" rel="noopener noreferrer">
-          <div class="social-left">
-            <div class="social-icon" aria-hidden="true">
-              <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </div>
-            <div class="social-info">
-              <span class="social-name">Instagram</span>
-              <span class="social-handle">@rumman_huda</span>
-            </div>
-          </div>
-          <span class="social-arrow">&nearr;</span>
-        </a>
-
-        <a class="surface social-card" href="https://www.facebook.com/rusho.rumman" target="_blank" rel="noopener noreferrer">
-          <div class="social-left">
-            <div class="social-icon" aria-hidden="true">
-              <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
-            </div>
-            <div class="social-info">
-              <span class="social-name">Facebook</span>
-              <span class="social-handle">/rusho.rumman</span>
-            </div>
-          </div>
-          <span class="social-arrow">&nearr;</span>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <!-- Motivating Quote -->
-  <aside class="quote-section" aria-label="Daily motivation">
-    <div class="surface quote-box">
-      <div class="quote-top">
-        <span class="quote-tag">// Signal for the Day</span>
-        <button class="quote-refresh" id="newQuoteBtn" type="button">↻ New Quote</button>
-      </div>
-      <blockquote class="quote-text" id="quoteText"></blockquote>
-      <div class="quote-author" id="quoteAuthor"></div>
+  <section id="contact" class="contact">
+    <h2>Get in touch</h2>
+    <p>Hiring, or want to talk about one of these projects? Email is best.</p>
+    <a class="mail" href="mailto:rumman3476@gmail.com">rumman3476@gmail.com</a>
+    <div class="actions"><button id="copy" class="btn" type="button">Copy address</button></div>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/rummanhuda/" aria-label="LinkedIn" title="LinkedIn"><svg width="21" height="21" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg></a>
+      <a href="https://github.com/rummanhuda" aria-label="GitHub" title="GitHub"><svg width="21" height="21" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+      <a href="https://www.youtube.com/@rumman_huda" aria-label="YouTube" title="YouTube"><svg width="21" height="21" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      <a href="https://www.instagram.com/rumman_huda/" aria-label="Instagram" title="Instagram"><svg width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      <a href="https://www.facebook.com/rusho.rumman" aria-label="Facebook" title="Facebook"><svg width="21" height="21" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
     </div>
-  </aside>
+    <p id="visits" class="visits" hidden></p>
+  </section>
+</main>
 
-  <footer>
-    <p>&copy; 2026 Md Rumman Huda Sarkar &bull; Montreal, Quebec, Canada</p>
-  </footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
 
-  <!-- Paper Reader & PDF Viewer Modal -->
-  <div class="modal-backdrop" id="paperModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <div class="modal-kicker" id="modalMeta">Signal Processing &bull; Apr &ndash; May 2026</div>
-          <h3 class="modal-title" id="modalTitle">Project Paper Title</h3>
-        </div>
-        <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-toolbar">
-          <div class="modal-file-path">
-            <span>📁 Repository Path:</span>
-            <code id="modalFilePath">papers/ProjectReport_40293223.pdf</code>
-          </div>
-          <div class="modal-btns">
-            <a id="modalOpenNewTab" href="#" target="_blank" rel="noopener" class="btn btn-primary">Open PDF in New Tab &nearr;</a>
-            <a id="modalDownloadBtn" href="#" download class="btn">Download File</a>
-            <a id="modalExtraBtn" href="#" target="_blank" rel="noopener" class="btn" style="display:none;">View Layout Figures (PDF)</a>
-          </div>
-        </div>
+  /* ---------- Light and dark ---------- */
+  const SUN = 'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4';
+  const MOON = 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z';
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => root.dataset.mode ? root.dataset.mode === 'dark' : systemDark.matches;
+  // The icon shows the mode you will switch to
+  const label = () => {
+    $('icon').setAttribute('d', isDark() ? SUN : MOON);
+    $('theme').setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  $('theme').addEventListener('click', () => {
+    root.dataset.mode = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.mode); } catch (e) {}
+    label();
+  });
+  systemDark.addEventListener('change', label);
+  label();
 
-        <div class="modal-summary-grid">
-          <div class="modal-box">
-            <h4>Executive Abstract</h4>
-            <p id="modalAbstract"></p>
-          </div>
-          <div class="modal-box">
-            <h4>Key Engineering Findings</h4>
-            <ul id="modalFindings"></ul>
-          </div>
-        </div>
-
-        <div class="pdf-frame-container">
-          <div class="pdf-frame-bar">
-            <span>Embedded PDF Document Preview</span>
-            <label class="local-preview-label">
-              Or preview a PDF from your computer
-              <input type="file" id="localPdfPicker" accept="application/pdf" style="display:none;" />
-            </label>
-          </div>
-          <iframe id="pdfIframe" class="pdf-iframe" title="Project PDF Viewer"></iframe>
-          <div class="pdf-fallback-note">
-            <span>Note: Embedded preview requires the <code>papers/</code> folder in your hosted repository.</span>
-            <a id="modalFallbackLink" href="#" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline;">Open direct file link &nearr;</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-  (() => {
-    const root = document.documentElement;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const $ = (s, c = document) => c.querySelector(s);
-    const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-
-    /* ---------- 1. Project Paper Database (Mapped to Uploaded Archive) ---------- */
-    const papers = {
-      anc: {
-        meta: 'Signal Processing • Apr – May 2026',
-        title: 'Adaptive Noise Cancellation of Speech Using LMS and NLMS Algorithms',
-        file: 'papers/ProjectReport_40293223.pdf',
-        abstract: 'Investigates adaptive Finite Impulse Response (FIR) filtering for speech enhancement in noisy acoustic environments using a primary speech-plus-noise channel and a correlated reference noise channel.',
-        findings: [
-          'NLMS achieved a peak output SNR of 17.58 dB compared to 15.05 dB with standard LMS.',
-          'Decorrelation delay exhibited the highest sensitivity on noise suppression performance.',
-          'Step size (μ) governed convergence stability, while filter tap length had secondary impact.'
-        ]
-      },
-      oran6g: {
-        meta: '6G / Open RAN Research • Apr – May 2026',
-        title: 'Security and Privacy in Emerging 6G Networks: A Survey of AI-Driven Solutions for Open RAN',
-        file: 'papers/PRoJECT6821_pdf.pdf',
-        abstract: 'Comprehensive survey analyzing threat surfaces across disaggregated Open RAN components (O-CU, O-DU, O-RU, Near-RT/Non-RT RIC) and evaluating AI/ML countermeasures for 6G architectures.',
-        findings: [
-          'Evaluated adversarial ML defenses across E2, A1, and O1 open interfaces.',
-          'Benchmarked Zero-Trust Architecture (ZTA) and Federated Learning for privacy-preserving RIC intelligence.',
-          'Identified open research challenges in explainable AI (XAI) anomaly detection and real-time latency constraints.'
-        ]
-      },
-      cdn: {
-        meta: 'Network Architecture • Sep – Dec 2025',
-        title: 'Content Delivery Network Design and Implementation',
-        file: 'papers/Project Report_COEN 6711.pdf',
-        extraFile: 'papers/Project Report_COEN 6711.docx',
-        extraLabel: 'Download DOCX Report',
-        abstract: 'Designs and evaluates a distributed Content Delivery Network leveraging HTTP/2 multiplexed streams and a centralized request-routing controller across geographically placed replica nodes.',
-        findings: [
-          'Eliminated head-of-line blocking at the application layer via HTTP/2 stream multiplexing.',
-          'Centralized controller dynamically routes client requests to optimal edge replicas to minimize latency.',
-          'Demonstrated significant congestion reduction under concurrent multi-client request bursts.'
-        ]
-      },
-      vlsi: {
-        meta: 'VLSI Circuit Design • Oct – Dec 2024',
-        title: 'Bi-directional SISO Shift Register Using D Flip-Flops (IEEE Format)',
-        file: 'papers/VLSI final Project_IEEE format.pdf',
-        extraFile: 'papers/VLSI PROJECT_IMG.pdf',
-        extraLabel: 'View Layout Figures (PDF)',
-        abstract: 'Full-custom transistor-level schematic and physical layout of a 4-bit bi-directional Serial-In Serial-Out (SISO) shift register with synchronous reset in Cadence Virtuoso.',
-        findings: [
-          'Segmented a 1 mm output interconnect into three buffered repeater stages to drive a 50 Ω || 10 pF off-chip load.',
-          'Characterized dynamic/static power at 25 MHz, clock-to-Q propagation delay, and setup/hold margins.',
-          'Verified post-layout parasitic extraction (PEX) against pre-layout schematic simulations.'
-        ]
-      },
-      stm32: {
-        meta: 'Embedded Systems • Oct – Dec 2025',
-        title: 'Smart Home Automation System on a Cortex-M4 STM32 Microcontroller',
-        file: 'papers/Project Report_COEN 6711.pdf',
-        abstract: 'Embedded environmental and hazard monitoring firmware built on an ARM Cortex-M4 STM32 microcontroller interfacing with temperature, ambient light, PIR motion, and gas sensors.',
-        findings: [
-          'Continuous ADC polling and threshold comparator logic detect gas leaks and unauthorized motion.',
-          'Integrated wireless uplink triggers real-time push alerts via the ntfy mobile notification protocol.',
-          'Designed for low-power deterministic embedded operation.'
-        ]
-      },
-      qualnet: {
-        meta: 'Wireless Simulation • Feb – Apr 2025',
-        title: 'Wireless Multi-Hop Network Design & Simulation (QualNet 8.2)',
-        file: 'papers/Telecom Project.docx',
-        abstract: 'Discrete-event wireless network simulation in QualNet 8.2 evaluating transport-layer behavior and physical channel impairments across four routed multi-hop subnetworks.',
-        findings: [
-          'Quantified TCP congestion window retransmissions vs. UDP throughput across multi-hop wireless links.',
-          'Measured end-to-end latency spikes and packet loss induced by Rayleigh multipath fading.',
-          'Analyzed MAC-layer contention overhead under concurrent UDP traffic flows.'
-        ]
-      },
-      lastmile: {
-        meta: 'Telecom Infrastructure • 2021 – 2022',
-        title: 'Last Mile Solution for High-Speed Communication Systems',
-        file: 'papers/Telecom Project.docx',
-        abstract: 'Undergraduate engineering thesis investigating last-mile broadband access bottlenecks in Bangladesh and proposing scalable FTTx and wireless access topologies.',
-        findings: [
-          'Assessed infrastructure deployment costs and bandwidth bottlenecks across urban and semi-urban zones.',
-          'Proposed hybrid fiber-wireless last-mile architectures for high-speed broadband delivery.',
-          'Outlined spectrum and infrastructure-sharing policy recommendations.'
-        ]
-      }
+  /* ---------- Project slideshows ----------
+     Pictures slide while the cursor is on a project (or its link has keyboard
+     focus). On a phone, swipe the picture instead. */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const shot of document.querySelectorAll('.shot')) {
+    const track = shot.querySelector('.slides'), dots = [...shot.querySelectorAll('.dots i')];
+    const total = dots.length;
+    // A copy of the first picture at the end lets the loop continue forwards
+    track.append(track.firstElementChild.cloneNode(true));
+    let timer = 0, at = 0;
+    const go = (i, smooth) => track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !calm ? 'smooth' : 'instant' });
+    const next = () => {
+      if (at >= total) { go(0, false); at = 0; }
+      at++;
+      go(at, true);
+      timer = setTimeout(next, 1800);
     };
-
-    /* ---------- 2. Paper Reader Modal Logic ---------- */
-    const paperModal = $('#paperModal');
-    const modalMeta = $('#modalMeta');
-    const modalTitle = $('#modalTitle');
-    const modalFilePath = $('#modalFilePath');
-    const modalOpenNewTab = $('#modalOpenNewTab');
-    const modalDownloadBtn = $('#modalDownloadBtn');
-    const modalExtraBtn = $('#modalExtraBtn');
-    const modalFallbackLink = $('#modalFallbackLink');
-    const modalAbstract = $('#modalAbstract');
-    const modalFindings = $('#modalFindings');
-    const pdfIframe = $('#pdfIframe');
-    const localPdfPicker = $('#localPdfPicker');
-
-    function openPaperModal(id) {
-      const item = papers[id];
-      if (!item) return;
-      modalMeta.textContent = item.meta;
-      modalTitle.textContent = item.title;
-      modalFilePath.textContent = item.file;
-      modalOpenNewTab.href = item.file;
-      modalDownloadBtn.href = item.file;
-      modalFallbackLink.href = item.file;
-      modalAbstract.textContent = item.abstract;
-
-      modalFindings.innerHTML = item.findings.map(f => `<li>${f}</li>`).join('');
-
-      if (item.extraFile) {
-        modalExtraBtn.style.display = 'inline-flex';
-        modalExtraBtn.href = item.extraFile;
-        modalExtraBtn.textContent = item.extraLabel || 'Supplementary File';
-      } else {
-        modalExtraBtn.style.display = 'none';
-      }
-
-      pdfIframe.src = item.file;
-      paperModal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closePaperModal() {
-      paperModal.classList.remove('open');
-      pdfIframe.src = 'about:blank';
-      document.body.style.overflow = '';
-    }
-
-    $$('[data-open-paper]').forEach(btn => {
-      btn.addEventListener('click', () => openPaperModal(btn.dataset.openPaper));
-    });
-    $('#closeModalBtn').addEventListener('click', closePaperModal);
-    paperModal.addEventListener('click', e => { if (e.target === paperModal) closePaperModal(); });
-
-    localPdfPicker.addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (file) {
-        const blobUrl = URL.createObjectURL(file);
-        pdfIframe.src = blobUrl;
-        modalFilePath.textContent = `Local Preview: ${file.name}`;
-      }
-    });
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        closePaperModal();
-      }
-    });
-
-    /* ---------- 3. Live Cellular Handover Canvas (Hero) ---------- */
-    const hero = $('.hero'), cv = $('#mesh'), ctx = cv.getContext('2d');
-    const hud = {
-      cell: $('#hudCell'),
-      sig: $('#hudSig'),
-      ho: $('#hudHo'),
-      neighbor: $('#hudNeighbor'),
-      bars: $$('#sigBars span')
+    const start = () => { if (!timer) timer = setTimeout(next, 500); };
+    const stop = () => {
+      if (!timer) return;
+      clearTimeout(timer); timer = 0;
+      at = 0; go(0, true);
     };
-    let W = 0, H = 0, nodes = [], ue = { x: 0, y: 0 }, ptr = null, ptrUntil = 0;
-    let serving = -1, handovers = 0, running = true, col = { a: '#3dd1ff', b: '#7c8cff', m: '#74829a' };
-
-    const readColors = () => {
-      const s = getComputedStyle(root);
-      col = {
-        a: s.getPropertyValue('--accent').trim(),
-        b: s.getPropertyValue('--accent-2').trim(),
-        m: s.getPropertyValue('--text-muted').trim()
-      };
-    };
-
-    function layout() {
-      const d = Math.min(window.devicePixelRatio || 1, 2);
-      W = hero.clientWidth; H = hero.clientHeight;
-      cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-      let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-      const cols = Math.max(3, Math.round(W / 175)), rows = Math.max(3, Math.round(H / 165));
-      nodes = [];
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++)
-        nodes.push({ x: (c + 0.2 + 0.6 * rnd()) * W / cols, y: (r + 0.2 + 0.6 * rnd()) * H / rows, p: rnd(), d: 0 });
-      if (!ue.x) { ue.x = W * 0.72; ue.y = H * 0.46; }
-      serving = -1;
+    track.addEventListener('scroll', () => {
+      const pos = track.scrollLeft / track.clientWidth;
+      dots.forEach((d, i) => d.classList.toggle('on', i === Math.round(pos) % total));
+      if (!timer && pos > total - .02) go(0, false);
+    }, { passive: true });
+    shot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') start(); });
+    shot.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') stop(); });
+    const link = shot.parentElement.querySelector('h3 a');
+    if (link) {
+      link.addEventListener('focus', () => { if (link.matches(':focus-visible')) start(); });
+      link.addEventListener('blur', stop);
     }
+  }
 
-    function step(t) {
-      const live = ptr && t < ptrUntil;
-      const tx = live ? ptr.x : W * (0.58 + 0.28 * Math.sin(t * 0.00023 + 1));
-      const ty = live ? ptr.y : H * (0.48 + 0.28 * Math.sin(t * 0.00031));
-      ue.x += (tx - ue.x) * 0.07; ue.y += (ty - ue.y) * 0.07;
-    }
+  /* ---------- Copy email ---------- */
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('rumman3476@gmail.com'); $('copy').textContent = 'Copied'; }
+    catch (e) { $('copy').textContent = 'Select the address to copy it'; }
+    setTimeout(() => { $('copy').textContent = 'Copy address'; }, 2500);
+  });
 
-    function measure() {
-      let best = 0, second = 0, bd = 1e9, sd = 1e9;
-      nodes.forEach((n, i) => {
-        n.d = Math.hypot(n.x - ue.x, n.y - ue.y);
-        if (n.d < bd) { sd = bd; second = best; bd = n.d; best = i; }
-        else if (n.d < sd) { sd = n.d; second = i; }
-      });
-      if (serving < 0) serving = best;
-      else if (best !== serving && nodes[serving].d - bd > 24) { serving = best; handovers++; }
-      return best === serving ? second : best;
-    }
-
-    function draw(t) {
-      if (!nodes.length) return;
-      const nb = measure(), s = nodes[serving];
-      ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1;
-      for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 230) {
-          ctx.globalAlpha = 0.16 * (1 - d / 230);
-          ctx.strokeStyle = col.b;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
-      nodes.forEach((n, i) => {
-        const k = (t * 0.00025 + n.p) % 1;
-        ctx.globalAlpha = (1 - k) * 0.22; ctx.strokeStyle = col.a;
-        ctx.beginPath(); ctx.arc(n.x, n.y, k * 110, 0, 6.2832); ctx.stroke();
-        ctx.globalAlpha = i === serving ? 1 : 0.7; ctx.fillStyle = i === serving ? col.a : col.m;
-        ctx.beginPath(); ctx.arc(n.x, n.y, i === serving ? 4.5 : 2.5, 0, 6.2832); ctx.fill();
-      });
-      ctx.setLineDash([4, 6]); ctx.globalAlpha = 0.45; ctx.strokeStyle = col.b;
-      ctx.beginPath(); ctx.moveTo(ue.x, ue.y); ctx.lineTo(nodes[nb].x, nodes[nb].y); ctx.stroke();
-      ctx.setLineDash([]); ctx.globalAlpha = 0.92; ctx.strokeStyle = col.a; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(ue.x, ue.y); ctx.lineTo(s.x, s.y); ctx.stroke();
-      ctx.globalAlpha = 1; ctx.fillStyle = col.a; ctx.beginPath(); ctx.arc(ue.x, ue.y, 4.8, 0, 6.2832); ctx.fill();
-      ctx.globalAlpha = 0.35; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ue.x, ue.y, 12, 0, 6.2832); ctx.stroke();
-      ctx.globalAlpha = 1;
-
-      const rsrp = Math.round(-62 - 24 * Math.log10(1 + s.d / 14));
-      hud.cell.textContent = 'BTS-' + String(serving + 1).padStart(2, '0');
-      hud.neighbor.textContent = 'Target: BTS-' + String(nb + 1).padStart(2, '0');
-      hud.sig.textContent = rsrp + ' dBm';
-      hud.ho.textContent = handovers;
-
-      const activeBars = rsrp > -72 ? 5 : rsrp > -80 ? 4 : rsrp > -88 ? 3 : rsrp > -95 ? 2 : 1;
-      hud.bars.forEach((b, idx) => b.classList.toggle('on', idx < activeBars));
-    }
-
-    const loop = t => { if (running) { step(t); draw(t); } requestAnimationFrame(loop); };
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; ptrUntil = performance.now() + 2600;
-    });
-    new IntersectionObserver(([e]) => { running = e.isIntersecting; }).observe(hero);
-    new ResizeObserver(() => { layout(); draw(performance.now()); }).observe(hero);
-
-    /* ---------- 4. Interactive Engineering Sandbox (DSP & CDN) ---------- */
-    $$('.sandbox-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        $$('.sandbox-tab').forEach(t => t.classList.remove('active'));
-        $$('.sandbox-panel').forEach(p => p.classList.remove('active'));
-        tab.classList.add('active');
-        $('#panel-' + tab.dataset.sandbox).classList.add('active');
-      });
-    });
-
-    // DSP Waveform Visualizer
-    const dspCanvas = $('#dspCanvas'), dCtx = dspCanvas.getContext('2d');
-    let dspAlgo = 'NLMS', noiseLevel = 0.65, decorrDelay = 4, dspPhase = 0;
-    const btnNlms = $('#btnNlms'), btnLms = $('#btnLms'), noiseSlider = $('#noiseSlider'), delaySlider = $('#delaySlider');
-
-    function updateDspMetrics() {
-      const base = dspAlgo === 'NLMS' ? 17.58 : 15.05;
-      const delayPenalty = Math.abs(decorrDelay - 4) * 0.24;
-      const noisePenalty = (noiseLevel - 0.65) * 4.2;
-      const adj = Math.max(4.5, base - noisePenalty - delayPenalty).toFixed(2);
-      $('#snrReadout').textContent = `${adj} dB`;
-      $('#noiseVal').textContent = `${Math.round(noiseLevel * 100)}%`;
-      $('#delayVal').textContent = `${decorrDelay}`;
-    }
-    btnNlms.addEventListener('click', () => { dspAlgo = 'NLMS'; btnNlms.classList.add('active'); btnLms.classList.remove('active'); updateDspMetrics(); });
-    btnLms.addEventListener('click', () => { dspAlgo = 'LMS'; btnLms.classList.add('active'); btnNlms.classList.remove('active'); updateDspMetrics(); });
-    noiseSlider.addEventListener('input', e => { noiseLevel = e.target.value / 100; updateDspMetrics(); });
-    delaySlider.addEventListener('input', e => { decorrDelay = Number(e.target.value); updateDspMetrics(); });
-
-    function drawDsp() {
-      const w = dspCanvas.width = dspCanvas.clientWidth || 500;
-      const h = dspCanvas.height = 220;
-      dCtx.clearRect(0, 0, w, h);
-      dspPhase += 0.04;
-
-      // Grid line
-      dCtx.strokeStyle = 'rgba(130,170,255,0.12)';
-      dCtx.beginPath(); dCtx.moveTo(0, h / 2); dCtx.lineTo(w, h / 2); dCtx.stroke();
-
-      // Clean reference envelope (subtle green dashed)
-      dCtx.strokeStyle = 'rgba(34, 197, 94, 0.35)';
-      dCtx.setLineDash([4, 4]);
-      dCtx.lineWidth = 1.2;
-      dCtx.beginPath();
-      for (let x = 0; x < w; x += 3) {
-        const clean = Math.sin(x * 0.035 + dspPhase) * 38 * Math.sin(x * 0.008 + dspPhase * 0.4);
-        const y = h / 2 + clean;
-        x === 0 ? dCtx.moveTo(x, y) : dCtx.lineTo(x, y);
-      }
-      dCtx.stroke();
-      dCtx.setLineDash([]);
-
-      // Noisy input signal (muted indigo)
-      dCtx.strokeStyle = 'rgba(124, 140, 255, 0.42)';
-      dCtx.lineWidth = 1.3;
-      dCtx.beginPath();
-      for (let x = 0; x < w; x += 3) {
-        const clean = Math.sin(x * 0.035 + dspPhase) * 38 * Math.sin(x * 0.008 + dspPhase * 0.4);
-        const noise = (Math.sin(x * 0.45 + dspPhase * 4) + Math.cos(x * 0.9)) * 22 * noiseLevel;
-        const y = h / 2 + clean + noise;
-        x === 0 ? dCtx.moveTo(x, y) : dCtx.lineTo(x, y);
-      }
-      dCtx.stroke();
-
-      // Filtered output signal (cyan)
-      const delayFactor = 1 + Math.abs(decorrDelay - 4) * 0.08;
-      const residualFactor = (dspAlgo === 'NLMS' ? 0.11 : 0.27) * delayFactor;
-      dCtx.strokeStyle = '#3dd1ff';
-      dCtx.lineWidth = 2.2;
-      dCtx.beginPath();
-      for (let x = 0; x < w; x += 3) {
-        const clean = Math.sin(x * 0.035 + dspPhase) * 38 * Math.sin(x * 0.008 + dspPhase * 0.4);
-        const residual = Math.sin(x * 0.45 + dspPhase * 4) * 18 * noiseLevel * residualFactor;
-        const y = h / 2 + clean + residual;
-        x === 0 ? dCtx.moveTo(x, y) : dCtx.lineTo(x, y);
-      }
-      dCtx.stroke();
-
-      dCtx.fillStyle = '#a8b6cc';
-      dCtx.font = '11px JetBrains Mono, monospace';
-      dCtx.fillText(`Clean (Green) | Noisy (Indigo) | ${dspAlgo} Output (Cyan)`, 12, 20);
-      requestAnimationFrame(drawDsp);
-    }
-    requestAnimationFrame(drawDsp);
-
-    // CDN Load Balancer Visualizer
-    const cdnCanvas = $('#cdnCanvas'), cCtx = cdnCanvas.getContext('2d');
-    let edgeLoads = [22, 18, 25];
-    let edgeOffline = [false, false, false];
-    let cdnPolicy = 'least';
-    let rrPointer = 0;
-    let packets = [];
-
-    $('#btnPolicyLeast').addEventListener('click', () => {
-      cdnPolicy = 'least';
-      $('#btnPolicyLeast').classList.add('active');
-      $('#btnPolicyRR').classList.remove('active');
-    });
-    $('#btnPolicyRR').addEventListener('click', () => {
-      cdnPolicy = 'rr';
-      $('#btnPolicyRR').classList.add('active');
-      $('#btnPolicyLeast').classList.remove('active');
-    });
-
-    $('#btnOutage').addEventListener('click', () => {
-      edgeOffline[1] = !edgeOffline[1];
-      $('#btnOutage').classList.toggle('active', edgeOffline[1]);
-      $('#btnOutage').textContent = edgeOffline[1] ? 'Restore Toronto Node' : 'Toggle Toronto Outage';
-      if (edgeOffline[1]) edgeLoads[1] = 0;
-    });
-
-    $('#btnBurst').addEventListener('click', () => {
-      for (let i = 0; i < 15; i++) {
-        let chosen = -1;
-        if (cdnPolicy === 'least') {
-          let bestLoad = 999;
-          for (let n = 0; n < 3; n++) {
-            if (!edgeOffline[n] && edgeLoads[n] < bestLoad) {
-              bestLoad = edgeLoads[n];
-              chosen = n;
-            }
-          }
-        } else {
-          for (let attempt = 0; attempt < 3; attempt++) {
-            const candidate = (rrPointer + attempt) % 3;
-            if (!edgeOffline[candidate]) {
-              chosen = candidate;
-              rrPointer = (candidate + 1) % 3;
-              break;
-            }
-          }
-        }
-        if (chosen >= 0) {
-          edgeLoads[chosen] = Math.min(98, edgeLoads[chosen] + 4.5);
-          packets.push({ target: chosen, prog: -i * 0.06 });
-        }
-      }
-    });
-
-    $('#btnResetCdn').addEventListener('click', () => {
-      edgeLoads = [15, 15, 15];
-      edgeOffline = [false, false, false];
-      $('#btnOutage').classList.remove('active');
-      $('#btnOutage').textContent = 'Toggle Toronto Outage';
-      packets = [];
-    });
-
-    function drawCdn() {
-      const w = cdnCanvas.width = cdnCanvas.clientWidth || 500;
-      const h = cdnCanvas.height = 220;
-      cCtx.clearRect(0, 0, w, h);
-
-      const ctrl = { x: w * 0.22, y: h * 0.5 };
-      const edges = [
-        { x: w * 0.77, y: h * 0.22, name: 'Edge-Montreal' },
-        { x: w * 0.77, y: h * 0.50, name: 'Edge-Toronto' },
-        { x: w * 0.77, y: h * 0.78, name: 'Edge-Ashburn' }
-      ];
-
-      // Decay load gradually
-      edgeLoads = edgeLoads.map((l, idx) => edgeOffline[idx] ? 0 : Math.max(12, l - 0.04));
-      const activeLoads = edgeLoads.filter((_, idx) => !edgeOffline[idx]);
-      const avgLoad = activeLoads.reduce((a, b) => a + b, 0) / (activeLoads.length || 1);
-      const avgLat = (10.5 + avgLoad / 7.5 + (edgeOffline[1] ? 3.8 : 0)).toFixed(1);
-      const liveStreams = packets.filter(p => p.prog > 0).length;
-      $('#cdnLatency').textContent = `${avgLat} ms • ${liveStreams} streams`;
-
-      // Draw links
-      edges.forEach((edge, idx) => {
-        const isDown = edgeOffline[idx];
-        cCtx.strokeStyle = isDown ? 'rgba(239, 68, 68, 0.35)' : 'rgba(61, 209, 255, 0.28)';
-        cCtx.setLineDash(isDown ? [4, 4] : []);
-        cCtx.lineWidth = 1.5;
-        cCtx.beginPath(); cCtx.moveTo(ctrl.x, ctrl.y); cCtx.lineTo(edge.x, edge.y); cCtx.stroke();
-        cCtx.setLineDash([]);
-
-        // Edge Node Box
-        cCtx.fillStyle = isDown ? '#1f1016' : '#0f182a';
-        cCtx.strokeStyle = isDown ? '#ef4444' : '#3dd1ff';
-        cCtx.lineWidth = 1.5;
-        cCtx.beginPath();
-        cCtx.roundRect(edge.x - 62, edge.y - 18, 124, 36, 8);
-        cCtx.fill(); cCtx.stroke();
-
-        cCtx.fillStyle = isDown ? '#fca5a5' : '#eef4fc';
-        cCtx.font = '11px JetBrains Mono, monospace';
-        const label = isDown ? `${edge.name} (DOWN)` : `${edge.name} (${Math.round(edgeLoads[idx])}%)`;
-        cCtx.fillText(label, edge.x - 55, edge.y + 4);
-      });
-
-      // Animate HTTP/2 Packets
-      packets.forEach(p => {
-        p.prog += 0.025;
-        if (p.prog > 0 && p.prog <= 1) {
-          const dest = edges[p.target];
-          const px = ctrl.x + (dest.x - ctrl.x) * p.prog;
-          const py = ctrl.y + (dest.y - ctrl.y) * p.prog;
-          cCtx.fillStyle = '#22c55e';
-          cCtx.beginPath(); cCtx.arc(px, py, 4, 0, Math.PI * 2); cCtx.fill();
-        }
-      });
-      packets = packets.filter(p => p.prog <= 1);
-
-      // Controller Node
-      cCtx.fillStyle = '#3dd1ff';
-      cCtx.beginPath(); cCtx.arc(ctrl.x, ctrl.y, 24, 0, Math.PI * 2); cCtx.fill();
-      cCtx.fillStyle = '#031420';
-      cCtx.font = 'bold 11px JetBrains Mono, monospace';
-      cCtx.fillText('HTTP/2', ctrl.x - 20, ctrl.y + 4);
-
-      requestAnimationFrame(drawCdn);
-    }
-    requestAnimationFrame(drawCdn);
-
-    /* ---------- 5. Domain Switcher & Career Timeline Explorer ---------- */
-    $$('[data-domain]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        $$('[data-domain]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const dom = btn.dataset.domain;
-        $$('[data-domain-card]').forEach(card => {
-          card.classList.toggle('dimmed', dom !== 'all' && card.dataset.domainCard !== dom);
-        });
-      });
-    });
-
-    $$('[data-career-filter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        $$('[data-career-filter]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const cFilter = btn.dataset.careerFilter;
-        const tabs = $$('.role-tab');
-        let firstVisible = null;
-        tabs.forEach(tab => {
-          const match = cFilter === 'all' || tab.dataset.careerType === cFilter;
-          tab.classList.toggle('hidden-tab', !match);
-          if (match && !firstVisible) firstVisible = tab;
-        });
-        if (firstVisible && !firstVisible.classList.contains('active')) {
-          firstVisible.click();
-        }
-      });
-    });
-
-    $$('.role-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        $$('.role-tab').forEach(t => t.classList.remove('active'));
-        $$('.role-detail').forEach(d => d.classList.remove('active'));
-        tab.classList.add('active');
-        $('#role-' + tab.dataset.role).classList.add('active');
-      });
-    });
-
-    /* ---------- 6. Interactive Project & Skill Cross-Filtering ---------- */
-    const filterBtns = $$('.filter-btn');
-    const projectCards = $$('.project-card');
-    const skillBanner = $('#skillFilterBanner');
-    const skillFilterText = $('#skillFilterText');
-    let activeCategory = 'all';
-    let activeSkill = null;
-
-    function applyProjectFilters() {
-      projectCards.forEach(card => {
-        const catMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
-        const cardSkills = $$('[data-skill]', card).map(el => el.dataset.skill.toLowerCase());
-        const skillMatch = !activeSkill || cardSkills.some(s => s.includes(activeSkill.toLowerCase()));
-        card.classList.toggle('hidden', !(catMatch && skillMatch));
-      });
-
-      $$('[data-skill]').forEach(pill => {
-        pill.classList.toggle('selected', activeSkill && pill.dataset.skill.toLowerCase() === activeSkill.toLowerCase());
-      });
-
-      if (activeSkill) {
-        skillBanner.classList.add('visible');
-        skillFilterText.textContent = `Showing projects using: ${activeSkill}`;
-      } else {
-        skillBanner.classList.remove('visible');
-      }
-    }
-
-    filterBtns.forEach(btn => btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeCategory = btn.dataset.filter;
-      applyProjectFilters();
-    }));
-
-    $$('[data-skill]').forEach(pill => {
-      pill.addEventListener('click', () => {
-        const chosen = pill.dataset.skill;
-        activeSkill = (activeSkill === chosen) ? null : chosen;
-        applyProjectFilters();
-        if (activeSkill) {
-          $('#projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
-
-    $('#clearSkillFilter').addEventListener('click', () => {
-      activeSkill = null;
-      applyProjectFilters();
-    });
-
-    /* ---------- 7. Theme Toggle, Copy Email, Quotes, Scroll Spy ---------- */
-    const themeToggle = $('#themeToggle'), themeIcon = $('#themeIcon'), themeLabel = $('#themeLabel');
-    function applyTheme(t) {
-      const mode = t === 'light' ? 'light' : 'dark';
-      root.setAttribute('data-theme', mode);
-      try { localStorage.setItem('portfolio-theme', mode); } catch (e) {}
-      themeIcon.textContent = mode === 'light' ? '🌙' : '☀️';
-      themeLabel.textContent = mode === 'light' ? 'Dark' : 'Light';
-      readColors();
-      draw(performance.now());
-    }
-    themeToggle.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
-
-    let saved = null;
-    try { saved = localStorage.getItem('portfolio-theme'); } catch (e) {}
-    layout();
-    applyTheme(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
-    if (!reduce) requestAnimationFrame(loop);
-
-    const copyBtn = $('#copyEmailBtn'), copyToast = $('#copyToast');
-    copyBtn.addEventListener('click', () => {
-      const email = copyBtn.getAttribute('data-email');
-      const tempInput = document.createElement('input');
-      tempInput.value = email;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      copyToast.classList.add('show');
-      setTimeout(() => { copyToast.classList.remove('show'); }, 2000);
-    });
-
-    const quotes = [
-      { q: "The fundamental problem of communication is that of reproducing at one point either exactly or approximately a message selected at another point.", a: "Claude Shannon" },
-      { q: "Scientists study the world as it is; engineers create the world that has never been.", a: "Theodore von Karman" },
-      { q: "Focus on the signal, filter out the noise.", a: "Engineering Maxim" },
-      { q: "Simplicity is the ultimate sophistication.", a: "Leonardo da Vinci" },
-      { q: "Quality is not an act, it is a habit.", a: "Aristotle" },
-      { q: "The best way to predict the future is to invent it.", a: "Alan Kay" }
-    ];
-    let lastIdx = -1;
-    function pickRandomQuote() {
-      let idx = Math.floor(Math.random() * quotes.length);
-      if (idx === lastIdx) idx = (idx + 1) % quotes.length;
-      lastIdx = idx;
-      $('#quoteText').textContent = `"${quotes[idx].q}"`;
-      $('#quoteAuthor').textContent = `— ${quotes[idx].a}`;
-    }
-    pickRandomQuote();
-    $('#newQuoteBtn').addEventListener('click', pickRandomQuote);
-
-    const bar = $('#progress');
-    const onScroll = () => {
-      const h = root.scrollHeight - innerHeight;
-      bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    const links = $$('.nav-links a');
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-    }), { rootMargin: '-40% 0px -55% 0px' });
-    $$('main section').forEach(s => io.observe(s));
-  })();
-  </script>
+  /* ---------- Visitor counter ----------
+     Uses the free Abacus counter. Each browser is counted once; later visits
+     only read the total. If the service is down, the line stays hidden. */
+  if (location.hostname === 'rummanhuda.github.io') {
+    let seen = false;
+    try { seen = localStorage.getItem('counted') === 'yes'; } catch (e) {}
+    fetch(`https://abacus.jasoncameron.dev/${seen ? 'get' : 'hit'}/rummanhuda.github.io/visitors`)
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .then(({ value }) => {
+        if (!Number.isFinite(value)) return;
+        $('visits').textContent = `${value.toLocaleString('en-CA')} ${value === 1 ? 'visitor' : 'visitors'} so far`;
+        $('visits').hidden = false;
+        try { localStorage.setItem('counted', 'yes'); } catch (e) {}
+      })
+      .catch(() => {});
+  }
+}
+</script>
 </body>
 </html>
